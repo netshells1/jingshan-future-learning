@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 238,
+  "staticFiles": 242,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 596880,
-      "sha256": "88044e104c2d47c8bb68e9c6006cd410fa84be56ea07f1da544280ff4cb05b84"
+      "bytes": 598501,
+      "sha256": "b58430278d86b849648e37523bf0f2383194d36848e7863fafab4a2510bc6598"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1252,8 +1252,8 @@
     },
     {
       "file": "shared/media-slots.json",
-      "bytes": 42260,
-      "sha256": "7aa74adb8c5c6122c64a57a7b595944d4ccf336922eaf549ad52dab455cfef70"
+      "bytes": 43723,
+      "sha256": "24bb4595b82b6d6e950cc5568fdb2663cbed6dc93bda1e73a4cb4eb9ad9d1c04"
     },
     {
       "file": "shared/text-sections.json",
@@ -1454,6 +1454,26 @@
       "file": "dist/water-cycle/three.min.js",
       "bytes": 603445,
       "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "dist/media/final-plan-20261113/life-zones-new.png",
+      "bytes": 483442,
+      "sha256": "5234d35f10481ff5ef16d3f74a78e7febf092eb5b2acbefe36e2ef14eca9cb6d"
+    },
+    {
+      "file": "dist/media/final-plan-20261113/life-example-3.png",
+      "bytes": 737719,
+      "sha256": "b0bed8348ecf18133e4494b5489fa2636835b5fde0731c1b0550d01a8762563b"
+    },
+    {
+      "file": "dist/media/final-plan-20261113/life-example-4.png",
+      "bytes": 912754,
+      "sha256": "e16f9c3b596024945bafe0b06996fced5bf22c358179e9324d7f1ee7362124db"
+    },
+    {
+      "file": "dist/media/final-plan-20261113/life-example-5.png",
+      "bytes": 722355,
+      "sha256": "7158b86e4709e2a85a7bffa86476e48ff5d36f4c5b6a05f93ac8f2817d062ddd"
     }
   ]
 }
