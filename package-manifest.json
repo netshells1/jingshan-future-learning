@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 242,
+  "staticFiles": 243,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 598501,
-      "sha256": "b58430278d86b849648e37523bf0f2383194d36848e7863fafab4a2510bc6598"
+      "bytes": 598616,
+      "sha256": "63c4a65cbce4b67ed11ff4391487f4c3e3d4f3b493c4eb5215028853fa1a96ac"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -44,6 +44,11 @@
       "file": "dist/documents/jingshan-final-project-plan.pdf",
       "bytes": 10387546,
       "sha256": "aedf705a84583df2385a28d0ff3e73c16a12ec583f5a418f83cab2ae1138a524"
+    },
+    {
+      "file": "dist/glaze-practice/index.html",
+      "bytes": 52632,
+      "sha256": "5e7087f3734074ba8abe92eb0e6032b794e2da98e7210544e9c1afb67462e1c6"
     },
     {
       "file": "dist/index.html",

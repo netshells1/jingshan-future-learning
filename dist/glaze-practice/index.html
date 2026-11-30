@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>京西琉璃工艺推演 · 未来学习场</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #07080a; --ink: #f4efe6; --muted: #9a958c; --dim: #66625b;
+      --line: rgba(244, 239, 230, .1); --line-2: rgba(244, 239, 230, .18);
+      --surface: rgba(255, 255, 255, .035); --surface-2: rgba(255, 255, 255, .06);
+      --gold: #d9a63e; --gold-2: #f1cd7a; --gold-soft: rgba(217, 166, 62, .14);
+      --jade: #5fb38b; --jade-soft: rgba(95, 179, 139, .14);
+      --cinnabar: #e0735a; --cinnabar-soft: rgba(224, 115, 90, .13);
+      --paper: #f5efe4; --focus: #7fb2ff;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font: 15px/1.7 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(217, 166, 62, .10), transparent 60%),
+        radial-gradient(50rem 30rem at -10% 110%, rgba(95, 179, 139, .08), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: .4rem; }
+
+    .top {
+      position: sticky; top: 0; z-index: 5; height: 3.6rem; padding: 0 clamp(1rem, 3vw, 2.25rem);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      border-bottom: 1px solid var(--line); background: rgba(7, 8, 10, .78); backdrop-filter: blur(14px);
+    }
+    .back { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; transition: color .2s; }
+    .back:hover { color: var(--ink); }
+    .back svg { width: 1rem; height: 1rem; }
+    .brand { font-size: .85rem; font-weight: 600; letter-spacing: .04em; }
+    .brand i { font-style: normal; color: var(--dim); margin: 0 .6rem; font-weight: 400; }
+    .top-note { justify-self: end; color: var(--dim); font-size: .8rem; }
+
+    .wrap { width: min(100% - 2.5rem, 74rem); margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) 0 4rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: end; }
+    .eyebrow { margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font-size: .8rem; letter-spacing: .06em; }
+    .eyebrow b { color: var(--gold-2); font-weight: 500; }
+    h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.15; letter-spacing: .02em; margin: 0; }
+    h1 span { background: linear-gradient(100deg, var(--gold-2), var(--gold) 55%, #b8862a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 1rem 0 0; color: var(--muted); max-width: 38rem; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: .82rem; color: var(--muted); }
+    .flow li + li::before { content: "→"; margin-right: .6rem; color: var(--dim); }
+
+    .tabs { display: flex; gap: .25rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .tabs button { border: 0; background: transparent; color: var(--muted); padding: .5rem 1.1rem; border-radius: 999px; font-size: .88rem; transition: background .25s, color .25s; white-space: nowrap; }
+    .tabs button:hover { color: var(--ink); }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: #15120d; font-weight: 600; }
+
+    .notice { display: flex; gap: .7rem; align-items: flex-start; margin: 2rem 0 1.5rem; padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--muted); font-size: .82rem; }
+    .notice svg { flex: none; width: 1.05rem; height: 1.05rem; margin-top: .15rem; color: var(--gold); }
+    .notice b { color: var(--ink); font-weight: 600; }
+
+    .panel { border: 1px solid var(--line); border-radius: 1.4rem; background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)); padding: clamp(1.25rem, 3.2vw, 2.4rem); }
+    .panel[hidden] { display: none; }
+    h2 { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 700; letter-spacing: .02em; margin: 0; }
+    .sub { margin: .45rem 0 0; color: var(--muted); }
+    .primary { border: 0; border-radius: 999px; padding: .7rem 1.4rem; font-weight: 600; color: #1d1508; background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: 0 6px 24px rgba(217, 166, 62, .25); transition: transform .2s, box-shadow .2s, opacity .2s; }
+    .primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(217, 166, 62, .35); }
+    .primary:disabled { opacity: .3; cursor: default; box-shadow: none; }
+    .ghost { border: 1px solid var(--line-2); border-radius: 999px; padding: .65rem 1.25rem; background: transparent; color: var(--ink); transition: background .2s; }
+    .ghost:hover { background: var(--surface-2); }
+    .row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+
+    /* 工序排序 */
+    .slots { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .7rem; margin: 2rem 0 1.6rem; }
+    .slot { position: relative; min-height: 7.2rem; border: 1px dashed var(--line-2); border-radius: 1rem; padding: .8rem .5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; background: rgba(255, 255, 255, .015); color: var(--dim); }
+    .slot .no { font-family: var(--serif); font-size: .78rem; letter-spacing: .1em; }
+    .slot .nm { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+    .slot .mk { font-size: .75rem; min-height: 1.2em; }
+    .slot.filled { border-style: solid; border-color: rgba(217, 166, 62, .45); background: linear-gradient(180deg, rgba(217, 166, 62, .16), rgba(217, 166, 62, .04)); color: var(--gold-2); animation: rise .35s ease both; }
+    .slot.ok { border-color: rgba(95, 179, 139, .6); background: linear-gradient(180deg, rgba(95, 179, 139, .2), rgba(95, 179, 139, .04)); color: var(--jade); }
+    .slot.bad { border-color: rgba(224, 115, 90, .65); background: linear-gradient(180deg, rgba(224, 115, 90, .2), rgba(224, 115, 90, .04)); color: var(--cinnabar); }
+    .pool-label { color: var(--dim); font-size: .78rem; letter-spacing: .08em; margin: 0 0 .7rem; }
+    .pool { display: flex; flex-wrap: wrap; gap: .6rem; min-height: 2.9rem; }
+    .pool button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: .5rem 1.3rem; font-family: var(--serif); font-size: 1.05rem; transition: border-color .2s, background .2s, transform .2s; }
+    .pool button:hover { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-2px); }
+    .pool .done { color: var(--dim); font-size: .85rem; align-self: center; }
+    .msg { display: flex; gap: .6rem; margin: 1.4rem 0 0; padding: .9rem 1.1rem; border-radius: .9rem; border: 1px solid var(--line); background: var(--surface); }
+    .msg:empty { display: none; }
+    .msg.ok { border-color: rgba(95, 179, 139, .35); background: var(--jade-soft); }
+    .msg.bad { border-color: rgba(224, 115, 90, .35); background: var(--cinnabar-soft); }
+
+    /* 工艺推演 */
+    .rail { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 0 2.2rem; padding: 0; list-style: none; }
+    .rail::before, .rail .bar { content: ""; position: absolute; top: 1.05rem; left: calc(100% / 14); height: 2px; background: var(--line-2); width: calc(100% - 100% / 7); }
+    .rail .bar { background: linear-gradient(90deg, var(--gold), var(--gold-2)); width: 0; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+    .rail li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .45rem; color: var(--dim); font-size: .85rem; }
+    .rail .dot { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-family: var(--serif); border: 1px solid var(--line-2); background: #121315; transition: all .35s; }
+    .rail li.done { color: var(--muted); }
+    .rail li.done .dot { background: var(--gold); border-color: var(--gold); color: #1d1508; }
+    .rail li.now { color: var(--ink); font-weight: 600; }
+    .rail li.now .dot { border-color: var(--gold-2); color: var(--gold-2); box-shadow: 0 0 0 5px rgba(217, 166, 62, .15), 0 0 24px rgba(217, 166, 62, .35); }
+
+    .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+    .art { position: relative; border-radius: 1.2rem; overflow: hidden; background: var(--paper); box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .5); }
+    .art svg { display: block; width: 100%; height: auto; }
+    .art .fade { animation: fade .45s ease both; }
+    .art-cap { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; color: #4c4237; font-size: .8rem; background: linear-gradient(0deg, rgba(245, 239, 228, .95), rgba(245, 239, 228, 0)); }
+    .art-cap .tag { letter-spacing: .12em; color: #8c7f6e; }
+    .chip { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .75rem; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(60, 40, 20, .12); color: #2b241c; font-weight: 600; }
+    .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--gold); }
+    .chip.bad::before { background: var(--cinnabar); }
+    .art-title, .art-cap { z-index: 1; }
+    .art-title { position: absolute; top: 1rem; left: 1.1rem; font-family: var(--serif); color: #3c3227; font-size: 1.05rem; letter-spacing: .1em; }
+
+    .q-wrap { animation: rise .45s ease both; }
+    .step-no { margin: 0 0 .5rem; color: var(--gold-2); font-size: .8rem; letter-spacing: .14em; }
+    .q { margin: .8rem 0 1.4rem; color: var(--muted); font-size: 1rem; }
+    .opts { display: grid; gap: .7rem; }
+    .opts button { display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 1rem; padding: .9rem 1rem; transition: border-color .2s, background .2s, transform .2s; }
+    .opts button .lt { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); font-family: var(--serif); color: var(--muted); font-size: .9rem; transition: all .2s; }
+    .opts button:hover:not(:disabled) { border-color: rgba(217, 166, 62, .5); background: var(--gold-soft); transform: translateX(3px); }
+    .opts button:hover:not(:disabled) .lt { border-color: var(--gold); color: var(--gold-2); }
+    .opts button:disabled { cursor: default; opacity: .35; }
+    .opts button.picked { opacity: 1; }
+    .opts button.picked.ok { border-color: rgba(95, 179, 139, .6); background: var(--jade-soft); }
+    .opts button.picked.ok .lt { background: var(--jade); border-color: var(--jade); color: #07150e; }
+    .opts button.picked.bad { border-color: rgba(224, 115, 90, .6); background: var(--cinnabar-soft); }
+    .opts button.picked.bad .lt { background: var(--cinnabar); border-color: var(--cinnabar); color: #200a05; }
+
+    .result { margin-top: 1.2rem; padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid var(--line); border-left-width: 3px; background: var(--surface); animation: rise .4s ease both; }
+    .result[hidden] { display: none; }
+    .result.ok { border-left-color: var(--jade); }
+    .result.bad { border-left-color: var(--cinnabar); }
+    .result h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .4rem; font-size: 1.02rem; }
+    .result.ok h3 { color: var(--jade); }
+    .result.bad h3 { color: var(--cinnabar); }
+    .result p { margin: 0; }
+    .kind { font-size: .72rem; font-weight: 500; padding: .1rem .55rem; border-radius: 999px; border: 1px solid currentColor; }
+    details { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+    summary { cursor: pointer; color: var(--gold-2); font-size: .9rem; list-style: none; display: inline-flex; align-items: center; gap: .4rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border: 1px solid currentColor; border-radius: 50%; font-size: .8rem; line-height: 1; }
+    details[open] summary::before { content: "−"; }
+    details p { color: var(--muted); margin-top: .55rem !important; }
+    .src { font-size: .78rem; color: var(--dim) !important; }
+    .badge { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .72rem; color: var(--gold-2); background: var(--gold-soft); border: 1px solid rgba(217, 166, 62, .35); white-space: nowrap; }
+    .result .row { margin-top: 1rem; }
+
+    /* 推演回顾 */
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.6rem 0; }
+    .stats div { border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.2rem; background: var(--surface); color: var(--muted); font-size: .82rem; }
+    .stats b { display: block; margin-top: .3rem; font-family: var(--serif); font-size: 2rem; line-height: 1.2; color: var(--ink); }
+    .stats b small { font-size: 1rem; color: var(--dim); }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .8rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--dim); font-weight: 500; font-size: .76rem; letter-spacing: .08em; }
+    td:first-child { font-family: var(--serif); white-space: nowrap; }
+    td.ok { color: var(--jade); white-space: nowrap; }
+    td.bad { color: var(--cinnabar); white-space: nowrap; }
+    .say { margin-top: 1.6rem; padding: 1.2rem 1.4rem; border-radius: 1rem; background: linear-gradient(120deg, rgba(217, 166, 62, .14), rgba(217, 166, 62, .03)); border: 1px solid rgba(217, 166, 62, .3); }
+    .say b { font-family: var(--serif); font-size: 1.1rem; color: var(--gold-2); }
+    .say p { margin: .5rem 0 0; color: var(--muted); }
+    .say q { display: block; margin-top: .6rem; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); quotes: "“" "”"; }
+    .empty { color: var(--muted); margin: 1rem 0 0; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes flicker { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.9); } }
+    .flame { transform-origin: 50% 100%; transform-box: fill-box; animation: flicker 1.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .stage { grid-template-columns: 1fr; }
+      .top-note { display: none; }
+      .top { grid-template-columns: auto 1fr; }
+      .brand { justify-self: end; }
+    }
+    @media (max-width: 640px) {
+      .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .rail li span:last-child { font-size: .72rem; }
+      .stats { grid-template-columns: 1fr; }
+      .tabs { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../#/course/glaze">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      返回京西琉璃课程
+    </a>
+    <div class="brand">景山实验学校<i>×</i>京西智谷</div>
+    <div class="top-note">AI＋生产 · 工艺推演</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><b>京西琉璃 AI 工艺推演</b><span>P06</span><span>七道工序 · 三个环节</span></p>
+        <h1>一块琉璃瓦当，<br><span>要走过七道工序。</span></h1>
+        <p class="lead">从一堆土到一件釉色发亮的构件，每一步都有该做与不该做的选择。先排顺序，再逐道推演，最后回看自己的判断。</p>
+        <ol class="flow" aria-label="推演方式">
+          <li>当前状态</li><li>作出选择</li><li>观察结果</li><li>查阅依据</li><li>继续或修正</li>
+        </ol>
+      </div>
+      <div class="tabs" role="tablist" aria-label="练习环节">
+        <button type="button" role="tab" id="tab-order" aria-controls="view-order" aria-selected="true">01 工序排序</button>
+        <button type="button" role="tab" id="tab-sim" aria-controls="view-sim" aria-selected="false">02 工艺推演</button>
+        <button type="button" role="tab" id="tab-review" aria-controls="view-review" aria-selected="false">03 推演回顾</button>
+      </div>
+    </section>
+
+    <p class="notice">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>
+      <span><b>教学示意说明</b>　本页画面均为示意图，不是真实工艺照片或扫描模型；反馈依据为通用陶瓷工艺常识，统一标注“待工艺人员核验”。温度、配方、时长等数值不在本页给出，以专业人员核定的资料为准。</span>
+    </p>
+
+    <section class="panel" id="view-order" role="tabpanel" aria-labelledby="tab-order">
+      <h2>先把七道工序排好顺序</h2>
+      <p class="sub">按制作顺序依次点击下方的工序；点已放好的格子，可以从那一步起取回重排。</p>
+      <div class="slots" id="slots"></div>
+      <p class="pool-label">待排工序</p>
+      <div class="pool" id="pool" aria-label="待排工序"></div>
+      <div class="row" style="margin-top:1.8rem">
+        <button type="button" class="primary" id="checkOrder" disabled>检查顺序</button>
+        <button type="button" class="ghost" id="resetOrder">重新打乱</button>
+        <button type="button" class="primary" id="toSim" hidden>进入工艺推演 →</button>
+      </div>
+      <p class="msg" id="orderMsg" role="status"></p>
+    </section>
+
+    <section class="panel" id="view-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+      <ol class="rail" id="rail" aria-label="工序进度"></ol>
+      <div class="stage">
+        <figure class="art" style="margin:0">
+          <span class="art-title" id="artTitle"></span>
+          <div id="art"></div>
+          <figcaption class="art-cap"><span class="tag">示意图 · 非真实工艺影像</span><span class="chip" id="stateChip"></span></figcaption>
+        </figure>
+        <div class="q-wrap" id="qWrap">
+          <p class="step-no" id="stepNo"></p>
+          <h2 id="stepTitle" tabindex="-1"></h2>
+          <p class="q" id="stepQ"></p>
+          <div class="opts" id="opts" role="group" aria-labelledby="stepQ"></div>
+          <div class="result" id="result" role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="view-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <h2>推演回顾</h2>
+      <p class="sub">每一次选择都记在这里，包括走过的弯路。</p>
+      <div id="review"></div>
+    </section>
+  </main>
+
+  <script>
+    const STEPS = [
+      {
+        name: '选土', from: '原料', to: '土料', piece: 'soil',
+        q: '制作琉璃构件的坯体，应该选用怎样的土料？',
+        options: [
+          { text: '随手挖取的地表土，量大省事', ok: false, kind: '材料选择不当', effect: 'impure',
+            result: '地表土里混有草根、砂石等杂质，坯体质地不均，后续成型和烧成都容易出问题。',
+            basis: '坯体原料需要去除杂质、质地均匀。具体会出现哪类缺陷，需对照工艺资料核验。' },
+          { text: '经过挑选、杂质少、可塑性合适的黏土', ok: true,
+            result: '土料质地均匀、黏性合适，可以进入制泥工序。',
+            basis: '黏土的可塑性决定能否顺利成型，杂质少才能减少后续缺陷。京西当地所用土料的名称与产地，需由工艺人员核定后补充。' },
+          { text: '细沙，颗粒细、看起来干净', ok: false, kind: '材料选择不当', effect: 'shapeless',
+            result: '细沙几乎没有黏性，加水后也捏不成形，无法做成坯体。',
+            basis: '能塑形依靠的是黏土的可塑性，砂粒本身不具备这种性质。' }
+        ]
+      },
+      {
+        name: '制泥', from: '土料', to: '泥料', piece: 'clay',
+        q: '选好的土料要变成能成型的泥料，接下来怎么做？',
+        options: [
+          { text: '跳过制泥，直接把干土料压进模具', ok: false, kind: '顺序错误', effect: 'shapeless',
+            result: '干土松散、彼此粘不住，压出来一碰就散，必须先制成泥料。',
+            basis: '成型需要含水、可塑的泥料，制泥是选土与成型之间不能省略的环节。' },
+          { text: '加水随便搅一搅就拿去用', ok: false, kind: '方法不当', effect: 'bubble',
+            result: '泥料里留有硬块和气泡，干燥或烧成时容易在这些位置开裂、鼓起。',
+            basis: '泥料需要反复揉练，使含水均匀并排出气泡。缺陷的具体表现需对照工艺资料核验。' },
+          { text: '粉碎、过筛后加水调和，反复揉练排出气泡', ok: true,
+            result: '泥料细腻、软硬均匀，没有明显气泡，可以进入成型。',
+            basis: '粉碎过筛去除粗颗粒，揉练让水分均匀、排出空气，这是制泥的基本要求。' }
+        ]
+      },
+      {
+        name: '成型', from: '泥料', to: '湿坯', piece: 'wet',
+        q: '用泥料制作一件瓦当（屋檐上的圆形构件），怎样成型？',
+        options: [
+          { text: '用模具或手工塑形，修整边缘，厚薄尽量均匀', ok: true,
+            result: '湿坯形状完整、厚薄一致，纹样清楚，可以进入晾干。',
+            basis: '厚薄均匀能让后续干燥、烧成时各处收缩一致，减少变形。' },
+          { text: '尽量做厚，越厚越结实', ok: false, kind: '方法不当', effect: 'crack',
+            result: '厚处和薄处干得快慢不同，收缩不一致，容易变形、开裂。',
+            basis: '坯体在干燥和烧成中会收缩，厚薄差异过大会造成应力集中。' },
+          { text: '成型后马上施釉，节省时间', ok: false, kind: '顺序错误', effect: 'flow',
+            result: '湿坯又软又潮，釉料附着不住还会把坯体泡软。本流程是先晾干、素烧，再施釉。',
+            basis: '本课工序顺序为成型 → 晾干 → 素烧 → 施釉，施釉在素烧之后进行。' }
+        ]
+      },
+      {
+        name: '晾干', from: '湿坯', to: '干坯', piece: 'dry',
+        q: '湿坯里含有大量水分，怎样让它变干？',
+        options: [
+          { text: '放到烈日下或火边，尽快烤干', ok: false, kind: '方法不当', effect: 'crack',
+            result: '表面先干、内部仍湿，内外收缩不一致，坯体出现裂纹。',
+            basis: '干燥过快会使坯体内外收缩不同步，是开裂的常见原因之一。' },
+          { text: '不晾了，直接装窑素烧', ok: false, kind: '顺序错误', effect: 'crack',
+            result: '坯体里的水分在窑中受热急剧汽化，坯体可能开裂甚至炸裂。',
+            basis: '入窑前坯体应充分干燥。干燥到什么程度、需要多久，以工艺人员核定的资料为准。' },
+          { text: '放在阴凉通风处慢慢阴干，期间适当翻动', ok: true,
+            result: '坯体内外均匀失水，没有裂纹，变成可以装窑的干坯。',
+            basis: '缓慢、均匀地干燥，能让坯体各处收缩保持一致。' }
+        ]
+      },
+      {
+        name: '素烧', from: '干坯', to: '素坯', piece: 'bisque',
+        q: '干坯装窑进行第一次烧制（素烧），应该怎样烧？',
+        options: [
+          { text: '把釉料一起涂上，这一窑同时烧好', ok: false, kind: '顺序错误', effect: 'flow',
+            result: '本流程的素烧不上釉，先把坯体烧结实；施釉和彩烧在后面分开进行。',
+            basis: '本课采用先素烧、后施釉、再彩烧的流程，两次烧制各有作用。' },
+          { text: '按经过核定的烧制条件升温、保温，再缓慢冷却', ok: true,
+            result: '坯体烧得坚实，颜色变浅，成为可以施釉的素坯。',
+            basis: '素烧让坯体变得坚固、便于施釉。具体温度、升温方式和时长以工艺人员核定的资料为准，本页不给出数值。' },
+          { text: '一开始就猛火升到最高温，越快越省时', ok: false, kind: '方法不当', effect: 'crack',
+            result: '升温过急，坯体各处受热不均，容易产生裂纹。',
+            basis: '烧制需要控制升温节奏。急火造成缺陷的具体条件需对照工艺资料核验。' }
+        ]
+      },
+      {
+        name: '施釉', from: '素坯', to: '施釉坯', piece: 'glazed',
+        q: '在素坯上施釉，下面哪种做法合适？',
+        options: [
+          { text: '素坯表面有浮灰也没关系，直接上釉', ok: false, kind: '方法不当', effect: 'bare',
+            result: '浮灰隔在釉与坯之间，釉层附着不好，烧后可能出现缺釉的斑块。',
+            basis: '施釉前需清理坯体表面。缺陷的具体表现需对照工艺资料核验。' },
+          { text: '釉层越厚越亮，多浇几遍', ok: false, kind: '材料选择不当', effect: 'flow',
+            result: '釉层过厚，彩烧时容易流淌、堆积，纹样被釉糊住。',
+            basis: '釉层厚度需要控制在合适范围，具体厚度以工艺资料为准。' },
+          { text: '先清理表面浮尘，再按设计蘸釉或浇釉，使釉层均匀', ok: true,
+            result: '釉料均匀覆盖在素坯上，等待彩烧发色。',
+            basis: '清洁的坯面和均匀的釉层，是釉面平整、颜色均匀的前提。釉料配方以工艺人员核定的资料为准。' }
+        ]
+      },
+      {
+        name: '彩烧', from: '施釉坯', to: '成品', piece: 'final',
+        q: '施好釉的构件需要第二次烧制（彩烧），怎么做？',
+        options: [
+          { text: '晾干就行，不用再烧', ok: false, kind: '顺序错误', effect: 'bare',
+            result: '釉料没有经过烧制，只是一层粉，一碰就掉，形不成有光泽的釉面。',
+            basis: '釉需要经过烧制才能熔融形成釉面，彩烧是不能省略的最后一道烧制。' },
+          { text: '再次装窑，按核定的条件烧成，出窑后自然冷却', ok: true,
+            result: '釉料熔融发色，形成有光泽的琉璃釉面，一件瓦当完成了。',
+            basis: '彩烧使釉层熔融、发出颜色。彩烧温度与素烧的关系、时长和冷却方式，以工艺人员核定的资料为准。' },
+          { text: '一出窑就泼冷水，让它快点凉', ok: false, kind: '方法不当', effect: 'crack',
+            result: '骤然降温使釉面和坯体收缩不一致，可能出现裂纹甚至破损。',
+            basis: '烧成后的构件需要控制冷却过程。具体要求需对照工艺资料核验。' }
+        ]
+      }
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+    const NUM = ['壹', '贰', '叁', '肆', '伍', '陆', '柒'];
+
+    // ---------- 示意画面 ----------
+    const PIECES = {
+      soil: ['#b48a63', '#7a5536'], clay: ['#9a785c', '#5f4532'], wet: ['#9c8672', '#5d4c3e'],
+      dry: ['#d6c3a7', '#9a8366'], bisque: ['#efd6b8', '#b38f6b'], glazed: ['#e6e8d6', '#a3a88f'],
+      final: ['#f6cf57', '#b37d0d']
+    };
+
+    const DEFS = `<defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f3ea"/><stop offset="1" stop-color="#ebe1d1"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d5c1"/><stop offset="1" stop-color="#d6c6ae"/></linearGradient>
+      <radialGradient id="shadow"><stop offset="0" stop-color="#5a4630" stop-opacity=".35"/><stop offset="1" stop-color="#5a4630" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b38a5e"/><stop offset="1" stop-color="#8a6440"/></linearGradient>
+      <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98366"/><stop offset="1" stop-color="#9e5b42"/></linearGradient>
+      <radialGradient id="fire" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".45" stop-color="#e8712f"/><stop offset="1" stop-color="#2c1a14"/></radialGradient>
+      <linearGradient id="jade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc5a3"/><stop offset="1" stop-color="#3e7d5c"/></linearGradient>
+      <linearGradient id="flameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e45d25"/><stop offset="1" stop-color="#ffb347" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="flameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd76b"/><stop offset="1" stop-color="#fff2c2" stop-opacity=".3"/></linearGradient>
+      ${Object.entries(PIECES).map(([key, [light, dark]]) => `<radialGradient id="p-${key}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></radialGradient>`).join('')}
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3a2a1a" flood-opacity=".22"/></filter>
+    </defs>`;
+
+    function petals(cx, cy, r, color) {
+      return Array.from({ length: 8 }, (_, i) =>
+        `<ellipse cx="${cx}" cy="${cy - r * .32}" rx="${r * .1}" ry="${r * .22}" fill="${color}" transform="rotate(${i * 45} ${cx} ${cy})"/>`).join('');
+    }
+
+    function tile(cx, cy, r, piece) {
+      const dark = PIECES[piece][1];
+      const final = piece === 'final';
+      const rim = final ? '#2f7a55' : dark;
+      return `<g filter="url(#soft)">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#p-${piece})"/>
+        <circle cx="${cx}" cy="${cy}" r="${r - (final ? 5 : 2.5)}" fill="none" stroke="${rim}" stroke-width="${final ? 9 : 4}" opacity="${final ? 1 : .55}"/>
+        <circle cx="${cx}" cy="${cy}" r="${r * .7}" fill="none" stroke="${dark}" stroke-width="1.6" opacity=".5"/>
+        ${Array.from({ length: 24 }, (_, i) => {
+          const a = i * Math.PI / 12;
+          return `<circle cx="${(cx + Math.cos(a) * r * .8).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .8).toFixed(1)}" r="${(r * .03).toFixed(1)}" fill="${dark}" opacity=".5"/>`;
+        }).join('')}
+        ${petals(cx, cy, r, final ? '#c7880f' : dark)}
+        <circle cx="${cx}" cy="${cy}" r="${r * .12}" fill="${final ? '#2f7a55' : dark}" opacity="${final ? 1 : .7}"/>
+        ${final ? `<path d="M${cx - r * .62} ${cy - r * .32} A ${r * .72} ${r * .72} 0 0 1 ${cx - r * .1} ${cy - r * .72}" stroke="#fff8dc" stroke-width="${r * .09}" fill="none" stroke-linecap="round" opacity=".85"/>
+          <ellipse cx="${cx + r * .35}" cy="${cy - r * .5}" rx="${r * .08}" ry="${r * .05}" fill="#fff" opacity=".8"/>` : ''}
+      </g>`;
+    }
+
+    function floorShadow(cx, cy, rx) {
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx * .16}" fill="url(#shadow)"/>`;
+    }
+
+    function kiln(lit) {
+      const bricks = [];
+      for (let row = 0; row < 9; row += 1) {
+        const y = 128 + row * 19;
+        bricks.push(`<line x1="${row < 3 ? 120 : 108}" y1="${y}" x2="${row < 3 ? 360 : 372}" y2="${y}" stroke="#86472f" stroke-width="1.2" opacity=".45"/>`);
+        for (let col = 0; col < 8; col += 1) {
+          const x = 120 + col * 34 + (row % 2 ? 17 : 0);
+          bricks.push(`<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 19}" stroke="#86472f" stroke-width="1.2" opacity=".35"/>`);
+        }
+      }
+      return `<g>
+        ${floorShadow(240, 302, 170)}
+        <path d="M100 300 V170 Q100 70 240 70 Q380 70 380 170 V300 Z" fill="url(#brick)"/>
+        <clipPath id="kc"><path d="M100 300 V170 Q100 70 240 70 Q380 70 380 170 V300 Z"/></clipPath>
+        <g clip-path="url(#kc)">${bricks.join('')}</g>
+        <path d="M150 300 V190 Q150 120 240 120 Q330 120 330 190 V300 Z" fill="${lit ? 'url(#fire)' : '#3a2a22'}"/>
+        <path d="M150 300 V190 Q150 120 240 120 Q330 120 330 190 V300" fill="none" stroke="#7a3f2a" stroke-width="5"/>
+        <rect x="185" y="262" width="110" height="10" rx="2" fill="#6e4a33"/>
+        <rect x="200" y="272" width="10" height="28" fill="#5e3e2b"/><rect x="270" y="272" width="10" height="28" fill="#5e3e2b"/>
+        ${lit ? `<path class="flame" d="M165 300 C170 270 190 280 192 255 C206 270 214 262 212 240 C232 258 238 250 236 226 C256 248 262 262 262 246 C280 262 286 268 290 252 C300 270 312 276 315 300 Z" fill="url(#flameA)" opacity=".75"/>
+          <path class="flame" style="animation-delay:-.5s" d="M190 300 C196 282 210 286 212 270 C224 282 230 276 232 262 C246 278 252 270 254 262 C266 276 276 282 290 300 Z" fill="url(#flameB)"/>` : ''}
+      </g>`;
+    }
+
+    function overlay(effect, cx, cy, s = 1) {
+      const t = (x, y) => `${(cx + x * s).toFixed(1)} ${(cy + y * s).toFixed(1)}`;
+      if (effect === 'crack') {
+        return `<g fill="none" stroke="#2b160c" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M${t(-6, -58)} L${t(6, -32)} L${t(-8, -14)} L${t(10, 8)} L${t(-2, 30)} L${t(6, 52)}" stroke-width="${3.4 * s}"/>
+          <path d="M${t(6, -32)} L${t(28, -26)} L${t(36, -10)}" stroke-width="${2.2 * s}"/>
+          <path d="M${t(10, 8)} L${t(-18, 18)}" stroke-width="${1.8 * s}"/></g>`;
+      }
+      if (effect === 'impure') {
+        return [[-40, -10, 6], [24, -22, 5], [44, 8, 7], [-12, 18, 5], [-58, 14, 4], [8, 4, 4], [62, -6, 4]].map(([x, y, r]) =>
+          `<ellipse cx="${cx + x}" cy="${cy + y}" rx="${r * 1.2}" ry="${r}" fill="#5b4a3a"/><ellipse cx="${cx + x - 1}" cy="${cy + y - 1.5}" rx="${r * .5}" ry="${r * .35}" fill="#8f7c68"/>`).join('') +
+          `<path d="M${cx - 70} ${cy - 2} q 12 -14 26 -4 q 6 -12 16 -6 M${cx + 20} ${cy - 30} q 8 -10 18 -2" stroke="#5f7d3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+      }
+      if (effect === 'bubble') {
+        return [[-26, -18, 9], [26, -8, 7], [-6, 22, 8], [34, 22, 5], [-40, 12, 4]].map(([x, y, r]) =>
+          `<circle cx="${cx + x}" cy="${cy + y}" r="${r}" fill="#f3e9da" stroke="#5f4636" stroke-width="1.6"/><circle cx="${cx + x - r * .3}" cy="${cy + y - r * .3}" r="${r * .25}" fill="#fff"/>`).join('');
+      }
+      if (effect === 'flow') {
+        return `<g stroke="url(#jade)" stroke-linecap="round" fill="none" opacity=".92">
+          <path d="M${t(-40, 30)} q ${4 * s} ${30 * s} ${-2 * s} ${52 * s}" stroke-width="${12 * s}"/>
+          <path d="M${t(4, 46)} q ${3 * s} ${22 * s} 0 ${40 * s}" stroke-width="${10 * s}"/>
+          <path d="M${t(38, 28)} q ${5 * s} ${26 * s} 0 ${46 * s}" stroke-width="${11 * s}"/></g>`;
+      }
+      if (effect === 'bare') {
+        return `<ellipse cx="${cx + 22 * s}" cy="${cy - 14 * s}" rx="${20 * s}" ry="${13 * s}" fill="#efd6b8" stroke="#a88b6c" stroke-dasharray="3 3"/>
+          <ellipse cx="${cx - 24 * s}" cy="${cy + 24 * s}" rx="${13 * s}" ry="${9 * s}" fill="#efd6b8" stroke="#a88b6c" stroke-dasharray="3 3"/>`;
+      }
+      return '';
+    }
+
+    function art(stepIndex, effect, selectedOk = false) {
+      const step = STEPS[stepIndex];
+      let scene = '';
+      if (step.piece === 'soil') {
+        const sand = effect === 'shapeless';
+        const heap = sand ? ['#ead7ae', '#d6bd8a'] : ['#b48a63', '#8a6442'];
+        scene = `${floorShadow(220, 300, 170)}
+          <path d="M60 302 Q120 168 220 160 Q320 168 380 302 Z" fill="${heap[1]}"/>
+          <path d="M92 302 Q150 196 220 192 Q290 196 348 302 Z" fill="${heap[0]}"/>
+          ${Array.from({ length: 26 }, (_, i) => `<circle cx="${110 + (i * 37) % 220}" cy="${220 + (i * 23) % 76}" r="${1.2 + (i % 3) * .6}" fill="${heap[1]}" opacity=".7"/>`).join('')}
+          <g transform="translate(350 118) rotate(-14)" filter="url(#soft)">
+            <ellipse cx="0" cy="22" rx="66" ry="16" fill="#cfb795"/>
+            <path d="M-66 0 V22 A66 16 0 0 0 66 22 V0" fill="url(#wood)"/>
+            <ellipse cx="0" cy="0" rx="66" ry="16" fill="#e9dcc6" stroke="#8a6440" stroke-width="4"/>
+            <g stroke="#a88e6d" stroke-width="1" opacity=".8">${Array.from({ length: 9 }, (_, i) => `<line x1="${-56 + i * 14}" y1="-12" x2="${-56 + i * 14}" y2="12"/>`).join('')}${[-8, 0, 8].map(y => `<line x1="-58" y1="${y}" x2="58" y2="${y}"/>`).join('')}</g>
+          </g>
+          ${sand ? '' : Array.from({ length: 9 }, (_, i) => `<circle cx="${330 + (i % 3) * 14}" cy="${160 + i * 6}" r="1.6" fill="#8a6442" opacity="${1 - i * .08}"/>`).join('')}
+          ${effect === 'impure' ? overlay('impure', 220, 240) : ''}`;
+      } else if (step.piece === 'clay') {
+        const board = `${floorShadow(240, 300, 175)}<rect x="70" y="262" width="340" height="30" rx="6" fill="url(#wood)"/><rect x="70" y="262" width="340" height="6" rx="3" fill="#c9a37a"/>`;
+        if (effect === 'shapeless') {
+          scene = board + [[150, 252, 12], [190, 256, 9], [232, 248, 14], [276, 255, 10], [318, 251, 12], [210, 258, 6], [300, 258, 6]]
+            .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.3}" ry="${r}" fill="url(#p-soil)" filter="url(#soft)"/>`).join('');
+        } else {
+          scene = board + `<g filter="url(#soft)"><path d="M140 264 C130 200 180 168 236 170 C300 168 344 200 338 264 Z" fill="url(#p-clay)"/>
+            <path d="M170 220 C200 200 250 200 290 214 M160 244 C210 226 270 228 320 242" stroke="#5f4532" stroke-width="2" fill="none" opacity=".45"/></g>
+            <g fill="none" stroke="#c98a1b" stroke-width="3" stroke-linecap="round"><path d="M372 160 A 46 46 0 1 1 330 112"/><path d="M322 102 l 10 10 -14 4"/></g>
+            ${effect === 'bubble' ? overlay('bubble', 240, 222) : ''}`;
+        }
+      } else if (step.piece === 'wet') {
+        scene = `${floorShadow(240, 302, 160)}
+          <g filter="url(#soft)"><rect x="110" y="96" width="260" height="200" rx="16" fill="url(#wood)"/>
+          <rect x="132" y="118" width="216" height="156" rx="10" fill="#7d5a3a"/></g>
+          ${tile(240, 196, 64, 'wet')}${effect ? overlay(effect, 240, 196, 1.1) : ''}
+          <g stroke="#8a6440" stroke-width="3" stroke-linecap="round"><line x1="392" y1="270" x2="440" y2="210"/></g><circle cx="444" cy="205" r="7" fill="#b38a5e"/>`;
+      } else if (step.piece === 'dry') {
+        const hot = effect === 'crack' && step.options.find(o => o.effect === 'crack');
+        scene = `${floorShadow(240, 304, 200)}
+          <rect x="60" y="74" width="10" height="230" fill="url(#wood)"/><rect x="410" y="74" width="10" height="230" fill="url(#wood)"/>
+          <rect x="54" y="246" width="372" height="10" rx="2" fill="url(#wood)"/><rect x="54" y="150" width="372" height="10" rx="2" fill="url(#wood)"/>
+          ${tile(140, 214, 32, 'dry')}${tile(240, 214, 32, 'dry')}${tile(340, 214, 32, 'dry')}
+          ${tile(140, 118, 30, 'dry')}${tile(240, 118, 30, 'dry')}${tile(340, 118, 30, 'dry')}
+          <g stroke="#9fb7c0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M20 60 q 22 -10 44 0 t 44 0"/><path d="M30 92 q 22 -10 44 0 t 44 0"/></g>
+          ${hot ? overlay('crack', 240, 214, .55) : ''}`;
+      } else if (step.piece === 'bisque') {
+        scene = kiln(true) + tile(240, 224, 38, effect === 'flow' ? 'glazed' : 'bisque') + (effect ? overlay(effect, 240, 224, .65) : '');
+      } else if (step.piece === 'glazed') {
+        const pour = !effect;
+        scene = `${floorShadow(170, 300, 120)}${floorShadow(370, 300, 80)}
+          <g filter="url(#soft)"><path d="M300 190 h 140 l -14 108 h -112 z" fill="url(#jade)"/>
+          <ellipse cx="370" cy="190" rx="70" ry="15" fill="#a9d8bb" stroke="#3e7d5c" stroke-width="4"/>
+          <ellipse cx="370" cy="190" rx="50" ry="9" fill="#7fbf98" opacity=".7"/></g>
+          ${tile(170, 214, 74, effect === 'bare' ? 'glazed' : 'glazed')}
+          ${pour ? `<path d="M200 70 q 30 -8 50 6 l -6 12 q -14 -8 -34 -4 z" fill="#8a6440"/><path d="M206 84 q -6 40 -16 70" stroke="#8cc5a3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>` : ''}
+          ${effect === 'bare' ? overlay('bare', 170, 214, 1.4) : ''}${effect === 'flow' ? overlay('flow', 170, 214, 1.2) : ''}`;
+      } else {
+        const finished = selectedOk;
+        if (effect === 'bare') {
+          scene = `${floorShadow(240, 300, 110)}${tile(240, 210, 78, 'glazed')}${overlay('bare', 240, 210, 1.5)}`;
+        } else if (finished) {
+          scene = `<radialGradient id="halo"><stop offset="0" stop-color="#f6cf57" stop-opacity=".45"/><stop offset="1" stop-color="#f6cf57" stop-opacity="0"/></radialGradient>
+            <circle cx="240" cy="176" r="150" fill="url(#halo)"/>
+            ${floorShadow(240, 302, 120)}
+            <path d="M170 300 l 14 -36 h 112 l 14 36 z" fill="url(#wood)"/><rect x="178" y="258" width="124" height="8" rx="3" fill="#c9a37a"/>
+            ${tile(240, 172, 88, 'final')}
+            <g stroke="#e9b93c" stroke-width="2.5" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="240" y1="${172 - 104}" x2="240" y2="${172 - 118}" transform="rotate(${a} 240 172)"/>`).join('')}</g>`;
+        } else {
+          scene = effect === 'crack'
+            ? kiln(false) + tile(240, 224, 40, 'final') + overlay('crack', 240, 224, .7)
+            : kiln(false) + tile(240, 224, 40, 'glazed');
+        }
+      }
+      return `<svg class="fade" viewBox="0 0 480 360" role="img" aria-label="${step.name}示意图">
+        ${DEFS}<rect width="480" height="360" fill="url(#wall)"/><rect y="300" width="480" height="60" fill="url(#floor)"/>${scene}
+      </svg>`;
+    }
+
+    // ---------- 环节切换 ----------
+    const tabs = { order: $('#tab-order'), sim: $('#tab-sim'), review: $('#tab-review') };
+    const views = { order: $('#view-order'), sim: $('#view-sim'), review: $('#view-review') };
+    function show(name) {
+      for (const key of Object.keys(tabs)) {
+        tabs[key].setAttribute('aria-selected', String(key === name));
+        views[key].hidden = key !== name;
+      }
+      if (name === 'review') renderReview();
+    }
+    for (const key of Object.keys(tabs)) tabs[key].addEventListener('click', () => show(key));
+
+    // ---------- 01 工序排序 ----------
+    let placed = [];
+    let pool = [];
+    const shuffle = (list) => {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.join('') === list.join('') ? shuffle(list) : copy;
+    };
+    function resetOrder() {
+      placed = [];
+      pool = shuffle(STEPS.map(step => step.name));
+      $('#orderMsg').textContent = '';
+      $('#orderMsg').className = 'msg';
+      $('#toSim').hidden = true;
+      renderOrder();
+    }
+    function renderOrder(checked = false) {
+      $('#slots').innerHTML = STEPS.map((step, i) => {
+        const name = placed[i];
+        const state = checked && name ? (name === step.name ? ' ok' : ' bad') : '';
+        const mark = state === ' ok' ? '✓ 正确' : state === ' bad' ? '✕ 位置不对' : '';
+        return name
+          ? `<button type="button" class="slot filled${state}" data-i="${i}" aria-label="第${i + 1}步：${name}${mark ? '，' + mark : ''}，点击取回"><span class="no">第${NUM[i]}步</span><span class="nm">${name}</span><span class="mk">${mark}</span></button>`
+          : `<div class="slot"><span class="no">第${NUM[i]}步</span><span class="nm" style="color:var(--dim)">·</span><span class="mk"></span></div>`;
+      }).join('');
+      $('#pool').innerHTML = pool.length
+        ? pool.map(name => `<button type="button" data-name="${name}">${name}</button>`).join('')
+        : '<span class="done">已全部放好，可以检查顺序。</span>';
+      $('#checkOrder').disabled = placed.length !== STEPS.length;
+    }
+    $('#pool').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-name]');
+      if (!button) return;
+      placed.push(button.dataset.name);
+      pool = pool.filter(name => name !== button.dataset.name);
+      $('#orderMsg').textContent = '';
+      $('#orderMsg').className = 'msg';
+      renderOrder();
+    });
+    $('#slots').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-i]');
+      if (!button) return;
+      pool.push(...placed.splice(Number(button.dataset.i)));
+      $('#orderMsg').textContent = '';
+      $('#orderMsg').className = 'msg';
+      $('#toSim').hidden = true;
+      renderOrder();
+    });
+    $('#checkOrder').addEventListener('click', () => {
+      const wrong = STEPS.filter((step, i) => placed[i] !== step.name).length;
+      renderOrder(true);
+      const msg = $('#orderMsg');
+      if (!wrong) {
+        msg.className = 'msg ok';
+        msg.textContent = '✓ 顺序正确：选土 → 制泥 → 成型 → 晾干 → 素烧 → 施釉 → 彩烧。接下来进入工艺推演，逐道工序作出选择。';
+        $('#toSim').hidden = false;
+        $('#toSim').focus();
+      } else {
+        msg.className = 'msg bad';
+        msg.textContent = `✕ 有 ${wrong} 个位置不对（标出“位置不对”的格子）。提示：坯体要先干燥再进窑，釉要在第一次烧制之后才上。点那个格子，可以从那里开始重排。`;
+      }
+    });
+    $('#resetOrder').addEventListener('click', resetOrder);
+    $('#toSim').addEventListener('click', () => show('sim'));
+
+    // ---------- 02 工艺推演 ----------
+    let current = 0;
+    let finished = false;
+    let records = [];
+
+    function renderRail() {
+      const progress = finished ? STEPS.length - 1 : current;
+      $('#rail').innerHTML = '<span class="bar" aria-hidden="true"></span>' + STEPS.map((step, i) => {
+        const cls = finished || i < current ? 'done' : i === current ? 'now' : '';
+        const label = cls === 'done' ? '已完成' : cls === 'now' ? '当前' : '未开始';
+        return `<li class="${cls}" aria-label="${step.name}，${label}"><span class="dot">${cls === 'done' ? '✓' : NUM[i]}</span><span>${step.name}</span></li>`;
+      }).join('');
+      requestAnimationFrame(() => {
+        $('#rail .bar').style.width = `calc((100% - 100% / 7) * ${progress / (STEPS.length - 1)})`;
+      });
+    }
+
+    function setState(text, bad = false) {
+      const chip = $('#stateChip');
+      chip.textContent = text;
+      chip.className = bad ? 'chip bad' : 'chip';
+    }
+
+    function renderStep() {
+      const step = STEPS[current];
+      renderRail();
+      $('#art').innerHTML = art(current, null);
+      $('#artTitle').textContent = `${NUM[current]} · ${step.name}`;
+      setState(`当前状态：${step.from}`);
+      $('#stepNo').textContent = `第 ${current + 1} 道工序　/　共 ${STEPS.length} 道`;
+      $('#stepTitle').textContent = step.name;
+      $('#stepQ').textContent = step.q;
+      $('#opts').innerHTML = step.options.map((option, i) =>
+        `<button type="button" data-o="${i}"><span class="lt">${'ABC'[i]}</span><span>${option.text}</span></button>`).join('');
+      $('#result').hidden = true;
+      const wrap = $('#qWrap');
+      wrap.style.animation = 'none';
+      void wrap.offsetWidth;
+      wrap.style.animation = '';
+      $('#stepTitle').focus({ preventScroll: true });
+    }
+
+    $('#opts').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-o]');
+      if (!button || button.disabled) return;
+      const step = STEPS[current];
+      const option = step.options[Number(button.dataset.o)];
+      records.push({ step: step.name, choice: option.text, ok: option.ok, kind: option.kind || '' });
+      for (const other of $('#opts').querySelectorAll('button')) other.disabled = true;
+      button.classList.add('picked', option.ok ? 'ok' : 'bad');
+      button.querySelector('.lt').textContent = option.ok ? '✓' : '✕';
+      $('#art').innerHTML = art(current, option.ok ? null : option.effect, option.ok);
+      setState(option.ok ? `当前状态：${step.to}` : '当前状态：需要修正', !option.ok);
+      const last = current === STEPS.length - 1;
+      const result = $('#result');
+      result.className = `result ${option.ok ? 'ok' : 'bad'}`;
+      result.innerHTML = `
+        <h3>${option.ok ? '✓ 可以继续' : '✕ 出现问题'}${option.kind ? `<span class="kind">${option.kind}</span>` : ''}</h3>
+        <p>${option.result}</p>
+        <details>
+          <summary>查阅依据</summary>
+          <p>${option.basis}</p>
+          <p class="src">资料类型：通用陶瓷工艺常识　<span class="badge">待工艺人员核验</span></p>
+        </details>
+        <div class="row">
+          ${option.ok
+            ? `<button type="button" class="primary" id="goNext">${last ? '完成推演，查看回顾 →' : `进入下一道工序：${STEPS[current + 1].name} →`}</button>`
+            : '<button type="button" class="ghost" id="retry">↺ 返回重新选择</button>'}
+        </div>`;
+      result.hidden = false;
+      const action = result.querySelector('button');
+      action.addEventListener('click', () => {
+        if (!option.ok) { renderStep(); return; }
+        if (last) { finished = true; renderRail(); show('review'); return; }
+        current += 1;
+        renderStep();
+      });
+      action.focus({ preventScroll: true });
+    });
+
+    // ---------- 03 推演回顾 ----------
+    function renderReview() {
+      const box = $('#review');
+      if (!records.length) {
+        box.innerHTML = '<p class="empty">还没有推演记录。先到“工艺推演”里走一遍七道工序。</p>';
+        return;
+      }
+      const mistakes = records.filter(r => !r.ok);
+      const order = mistakes.filter(r => r.kind === '顺序错误').length;
+      const material = mistakes.filter(r => r.kind === '材料选择不当').length;
+      const doneCount = new Set(records.filter(r => r.ok).map(r => r.step)).size;
+      box.innerHTML = `
+        <div class="stats">
+          <div>完成工序<b>${doneCount}<small> / ${STEPS.length}</small></b></div>
+          <div>需要修正的选择<b>${mistakes.length}<small> 次</small></b></div>
+          <div>顺序错误 / 材料选择不当<b>${order}<small> / </small>${material}</b></div>
+        </div>
+        <table>
+          <thead><tr><th>工序</th><th>你的选择</th><th>结果</th><th>依据状态</th></tr></thead>
+          <tbody>${records.map(r => `<tr>
+            <td>${r.step}</td><td>${r.choice}</td>
+            <td class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ 可以继续' : `✕ 需修正（${r.kind}）`}</td>
+            <td><span class="badge">待核验</span></td></tr>`).join('')}</tbody>
+        </table>
+        <div class="say">
+          <b>说一说你的判断</b>
+          <p>挑两处你认为最关键的选择，用下面的句式讲给同伴听：</p>
+          <q>我在 ____ 工序选择了 ____，因为 ____，依据是 ____。</q>
+        </div>
+        <div class="row" style="margin-top:1.4rem">
+          <button type="button" class="primary" id="restart">重新推演一遍</button>
+        </div>`;
+      $('#restart').addEventListener('click', () => {
+        current = 0;
+        finished = false;
+        records = [];
+        show('sim');
+        renderStep();
+      });
+    }
+
+    resetOrder();
+    renderStep();
+    $('#stepTitle').blur();
+  </script>
+</body>
+</html>
