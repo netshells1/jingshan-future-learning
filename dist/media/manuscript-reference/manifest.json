@@ -77,11 +77,11 @@
   },
   {
     "file": "water-reference.png",
-    "origin": "User-supplied proposal DOCX, word/media/image12.png",
+    "origin": "Screenshot of the local water-cycle sandbox (dist/water-cycle)",
     "subject": "水循环与地表过程",
     "figure": "3-5",
-    "sha256": "1c027e4037b35c2a3ea5f007a370939c82a79cc73288fcf6e07f3469738c90a3",
-    "bytes": 1340263,
+    "sha256": "53217f95710d4bea8b98829cfe8b0d5bbd84db22d6d2298137ecb85727892747",
+    "bytes": 1678778,
     "transform": "none",
     "caption": "图3-5  水循环与地层剖面"
   },
