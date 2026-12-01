@@ -1,7 +1,7 @@
 {
   "format": "jingshan-windows-package",
   "version": 1,
-  "builtAt": "2026-11-30T04:01:26.234Z",
+  "builtAt": "2026-12-01T03:15:35.705Z",
   "runtime": {
     "version": "v24.22.0",
     "platform": "win32",
@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 243,
+  "staticFiles": 271,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 598616,
-      "sha256": "63c4a65cbce4b67ed11ff4391487f4c3e3d4f3b493c4eb5215028853fa1a96ac"
+      "bytes": 598721,
+      "sha256": "823f95ae72b698b2407bc26b72765768da3374181e4560e0c6efa54b992dc88c"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1479,6 +1479,151 @@
       "file": "dist/media/final-plan-20261113/life-example-5.png",
       "bytes": 722355,
       "sha256": "7158b86e4709e2a85a7bffa86476e48ff5d36f4c5b6a05f93ac8f2817d062ddd"
+    },
+    {
+      "file": "dist/network/data/cnn.bin",
+      "bytes": 15676,
+      "sha256": "4d727e5f7088ebf5674c66640ccc6e77ed14de3bb1ec8764a68ce8a5ec91c4cd"
+    },
+    {
+      "file": "dist/network/data/mlp.bin",
+      "bytes": 103340,
+      "sha256": "b0df6ff438bc9f41062417860922f9550bdbe9d66ee9f3963556a5afc1e46d0f"
+    },
+    {
+      "file": "dist/network/data/mnist.bin",
+      "bytes": 1965012,
+      "sha256": "585b002b818004f1db1f7dc227c6c0e886c69040ce46fc0d59d0936b80280353"
+    },
+    {
+      "file": "dist/network/index.html",
+      "bytes": 827,
+      "sha256": "fa24f51c8d3975b1dcfdd3fec887d16d2c69995ff8f1a34301884f828afebeea"
+    },
+    {
+      "file": "dist/network/src/chapters.js",
+      "bytes": 8430,
+      "sha256": "a64e6662c3aae1051b978b7a487927affb500b349b822f10ab59a2cc5c5bd4c5"
+    },
+    {
+      "file": "dist/network/src/data.js",
+      "bytes": 3788,
+      "sha256": "66d095beaf17da78f8da5a501fde8950a2fcce7d3b5e0fbbd6d77303ab99923c"
+    },
+    {
+      "file": "dist/network/src/exhibits.js",
+      "bytes": 25745,
+      "sha256": "eba80544a342c3a6c6e36ab6e79bae16ba4b4e5c8920231d6b572a23871b0ec7"
+    },
+    {
+      "file": "dist/network/src/feedback.css",
+      "bytes": 2112,
+      "sha256": "7237b4a52fb70ef326ac392c4f1fca468e12b075b322eed631362787808bcd56"
+    },
+    {
+      "file": "dist/network/src/feedback.js",
+      "bytes": 10752,
+      "sha256": "a658a88a5b79300715467d2e3319350e024d6b85ed5886734e30f7d7f5e6c864"
+    },
+    {
+      "file": "dist/network/src/i18n.js",
+      "bytes": 44708,
+      "sha256": "a2ae54db43d17df72151e489fe5ed57c22dcbf30c88c5d8ea855537e3b1416be"
+    },
+    {
+      "file": "dist/network/src/main.js",
+      "bytes": 60729,
+      "sha256": "444ee59166d6555c98899b271e7495920b6b09c0b5ca47a4087fc6e83b4d65b7"
+    },
+    {
+      "file": "dist/network/src/nn.js",
+      "bytes": 12591,
+      "sha256": "d9026a8c7dcf2fb6ef86099258a9bbabc74321e6f2496bb4019421a6766c51f9"
+    },
+    {
+      "file": "dist/network/src/overlay.js",
+      "bytes": 1981,
+      "sha256": "0a24e65d33bc6b0859e8e28c3ee6d5134c2a49a6bbcbc11f1b176db63cf84197"
+    },
+    {
+      "file": "dist/network/src/pad.js",
+      "bytes": 8393,
+      "sha256": "eed83e6491cf8e7f9bca950e1f923c5d761d5f8bbb63c287cef11e9c7a269172"
+    },
+    {
+      "file": "dist/network/src/selftest.js",
+      "bytes": 6776,
+      "sha256": "d3c4d1bed06d4f58d72f2738593b95fe531555b3bab52d3693464660126a57f2"
+    },
+    {
+      "file": "dist/network/src/stage.js",
+      "bytes": 17448,
+      "sha256": "b97bc19aa02e55970de794c2dcae5cb7bce71ae62a3101dd0b6eca801dd84073"
+    },
+    {
+      "file": "dist/network/src/style.css",
+      "bytes": 22309,
+      "sha256": "3aad5e6bfdd757654c28c59cf52665871362a5c858b953d4d6de186c54cf6db5"
+    },
+    {
+      "file": "dist/network/src/traditional.js",
+      "bytes": 1174,
+      "sha256": "f67b1bd3f576c575b940f74a07d99937bc5d3d7bd5a6599b5492fbacbeb49428"
+    },
+    {
+      "file": "dist/network/vendor/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "file": "dist/city/assets/coast-8bTAh5-x.json",
+      "bytes": 104846,
+      "sha256": "65e0a7ba027087ffc957b17c8c56f893c8ab3603572e4fc9757ad832956692d9"
+    },
+    {
+      "file": "dist/city/assets/index-DnMtwBa5.css",
+      "bytes": 82756,
+      "sha256": "e0da82593879f699f09b369788818178643a1a1cb442c48e8a4ede8877ff6ef6"
+    },
+    {
+      "file": "dist/city/assets/index-DOTxibwM.js",
+      "bytes": 999060,
+      "sha256": "d235cb82d798d1df09701164ab19e88d5f6e4cf0ab51a31f5e837f0d89f80ff6"
+    },
+    {
+      "file": "dist/city/data/cards.json",
+      "bytes": 30899210,
+      "sha256": "75d207b4b11b2c6848b69d810eef655a0b7cff54e4106c80279ed1b9ef27c245"
+    },
+    {
+      "file": "dist/city/data/ground-relief.bin",
+      "bytes": 575584,
+      "sha256": "52d89acd7f3234c785bf206c0dcd619f0c806a5c3f7e1ae1dccb09a07a57a2eb"
+    },
+    {
+      "file": "dist/city/data/manifest.json",
+      "bytes": 3731,
+      "sha256": "c10f3152c8f288d517dcc13b4550a5590286e86ff6f85ceab21ff012d8140ddc"
+    },
+    {
+      "file": "dist/city/data/relief.bin",
+      "bytes": 2502496,
+      "sha256": "1afa4e41d4d9b760296b3699506c3b24b204ee89b7dd527bef387eac846e1414"
+    },
+    {
+      "file": "dist/city/index.html",
+      "bytes": 699,
+      "sha256": "af786dd240c47c9dab5fd23e735bc9d6f69cb0fd51314ae5f5cd479f98a4d41a"
+    },
+    {
+      "file": "dist/city/strata.svg",
+      "bytes": 331,
+      "sha256": "c861a8c5a87f60fff2df4b338379ca7df01d3ea9a358148c3a2bf635e4a0c4b2"
+    },
+    {
+      "file": "licenses/MapLibre-GL-JS-LICENSE.txt",
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
     }
   ]
 }
