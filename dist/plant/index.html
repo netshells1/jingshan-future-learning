@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>植物的一生 · 三维探究</title>
+<link rel="stylesheet" href="./plant.css">
+</head>
+<body>
+<canvas id="scene" aria-label="温室三维场景，可拖动旋转、滚轮缩放"></canvas>
+<div class="vignette"></div>
+<div class="labels" id="labels" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-row">
+    <a class="back" href="../#/course/plant">← 返回课程</a>
+    <span class="brand">植物的一生 <em>三维探究</em></span>
+    <button class="ghost" id="fullscreen" type="button">大屏</button>
+    <button class="ghost" id="reset" type="button">↺ 重做实验</button>
+    <button class="ghost on" id="labelToggle" type="button" aria-pressed="true">结构标注</button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="章节"></nav>
+</header>
+
+<div class="clock" id="clock">
+  <small id="clockSub"></small>
+  <b id="clockMain"></b>
+  <span id="clockNote"></span>
+</div>
+
+<section class="story" id="story">
+  <div class="kicker"><b id="chNo">00</b><span id="chKicker"></span></div>
+  <h1 id="chTitle"></h1>
+  <div class="explain" id="explain">
+    <div id="chExplain"></div>
+  </div>
+  <div class="quick" id="quick"></div>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="上一章">‹</button>
+    <span id="pageNo">00 / 09</span>
+    <button type="button" id="next" aria-label="下一章">›</button>
+    <button type="button" class="explain-toggle" id="explainToggle" aria-expanded="true">讲解</button>
+  </div>
+</section>
+
+<aside class="panel" id="panel">
+  <div class="panel-head">
+    <h2>观察记录</h2>
+    <button type="button" class="fold" id="panelFold" aria-label="收起或展开观察记录">›</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="conds" id="conds"></div>
+</aside>
+
+<footer class="timebar" id="timebar">
+  <button type="button" class="play" id="play" aria-label="播放或暂停">❚❚</button>
+  <div class="track" id="track">
+    <input type="range" id="timeRange" min="0" max="1000" value="0" aria-label="时间">
+    <div class="marks" id="marks"></div>
+  </div>
+  <div class="speeds" id="speeds"></div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="./three.min.js"></script>
+<script src="./env.js"></script>
+<script src="./plant.js"></script>
+<script src="./app.js"></script>
+<script src="./chapters-a.js"></script>
+<script src="./chapters-b.js"></script>
+</body>
+</html>

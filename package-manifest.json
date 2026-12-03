@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 271,
+  "staticFiles": 279,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 598721,
-      "sha256": "823f95ae72b698b2407bc26b72765768da3374181e4560e0c6efa54b992dc88c"
+      "bytes": 599432,
+      "sha256": "ea09cebec85cf7ee1ec5e5c84c6225298db76518cdc821f291160c61742686ab"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1624,6 +1624,46 @@
       "file": "licenses/MapLibre-GL-JS-LICENSE.txt",
       "bytes": 5984,
       "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "file": "dist/plant/app.js",
+      "bytes": 21355,
+      "sha256": "3bb5d2be33435d610887b40e566954be10cc80e398686cae16f20e4890281f77"
+    },
+    {
+      "file": "dist/plant/chapters-a.js",
+      "bytes": 61636,
+      "sha256": "c5bf3c1a1690296c8f1b55c26677f09f6067b7df4ef1af66f2e7881c327274d8"
+    },
+    {
+      "file": "dist/plant/chapters-b.js",
+      "bytes": 63459,
+      "sha256": "137b9fe31f7c65bdd1f58f6fb22dad5735c5d1699fa80afaf43eff7968868fdf"
+    },
+    {
+      "file": "dist/plant/env.js",
+      "bytes": 17454,
+      "sha256": "01ce17a5c758e59dc7a92ff7bd94a9b1519f3b8204f00007f3836628eb9807f6"
+    },
+    {
+      "file": "dist/plant/index.html",
+      "bytes": 2693,
+      "sha256": "36f2590062d38f74d19c79e62165e509c8b6fe225bf1c77c311ffae7c62f7d73"
+    },
+    {
+      "file": "dist/plant/plant.css",
+      "bytes": 15790,
+      "sha256": "fd96e853d90947e882a289c0aba23258c50aafe1721ea36ebad05622d844d3da"
+    },
+    {
+      "file": "dist/plant/plant.js",
+      "bytes": 48361,
+      "sha256": "f49ad34ac178b79abee5b63e735d06e7f21951d02e302bdb307c86da8b130684"
+    },
+    {
+      "file": "dist/plant/three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
     }
   ]
 }
