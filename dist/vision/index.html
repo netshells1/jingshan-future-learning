@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看懂细微差别 · 零件视觉质检</title>
+<link rel="stylesheet" href="./vision.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#/course/vision">← 返回课程</a>
+  <span class="brand">看懂细微差别 <em>零件视觉质检</em></span>
+  <span class="flow-steps" aria-hidden="true"><b data-k="label">标注标准</b><i></i><b data-k="test">独立测试</b><i></i><b data-k="review">人工复核</b></span>
+  <span class="spacer"></span>
+  <span class="sim-tag">教学模拟图像</span>
+  <button class="ghost" id="fullscreen" type="button">大屏</button>
+  <button class="ghost" id="reset" type="button">↺ 重来</button>
+</header>
+
+<nav class="chapters" id="chapters" aria-label="章节"></nav>
+
+<section class="story" id="story">
+  <div class="kicker"><b id="chNo">00</b><span id="chKicker"></span></div>
+  <h1 id="chTitle"></h1>
+  <div class="explain" id="chExplain"></div>
+  <div class="quick" id="quick"></div>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="上一章">‹</button>
+    <span id="pageNo">00 / 05</span>
+    <button type="button" id="next" aria-label="下一章">›</button>
+  </div>
+</section>
+
+<main class="scene-wrap" id="sceneWrap">
+  <canvas id="scene" aria-label="三维质检工位：传送带、工业相机、光源和剔除气缸"></canvas>
+  <div class="tags" id="tags"></div>
+  <div class="scene-cap"><b>质检工位</b><span id="sceneCap">三维视图</span></div>
+  <div class="views" id="views"></div>
+  <div class="clock" id="clock"><small id="clockLabel">已检零件</small><b>0</b><span id="clockSub"></span></div>
+</main>
+
+<section class="img-wrap">
+  <div class="img-head"><span id="imgTitle">相机画面</span><em id="imgSub"></em><span class="spacer"></span><span class="legend" id="imgLegend"></span></div>
+  <div class="img-body" id="imgBody"></div>
+</section>
+
+<aside class="panel" id="panel">
+  <div class="panel-head"><h2>质检台</h2></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="conds" id="conds"></div>
+</aside>
+
+<script src="./three.min.js"></script>
+<script src="./sim.js"></script>
+<script src="./scene.js"></script>
+<script src="./app.js"></script>
+<script src="./chapters.js"></script>
+</body>
+</html>

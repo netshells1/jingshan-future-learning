@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 279,
+  "staticFiles": 286,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 599432,
-      "sha256": "ea09cebec85cf7ee1ec5e5c84c6225298db76518cdc821f291160c61742686ab"
+      "bytes": 599465,
+      "sha256": "f1c4e49f271b748807a96c8f4d80281eea084a0558bf7c09bd231e19f7bebc11"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1664,6 +1664,41 @@
       "file": "dist/plant/three.min.js",
       "bytes": 603445,
       "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "dist/vision/index.html",
+      "bytes": 2446,
+      "sha256": "bd8737de51320dd24925bc8a80b4367ef2c3fee1f296ca9e9d4803e7c9d24148"
+    },
+    {
+      "file": "dist/vision/scene.js",
+      "bytes": 19399,
+      "sha256": "a2aefc8a442aa5c8a5a90c2ec789a60cae7719bfd3de3a476d2feffadad6ed34"
+    },
+    {
+      "file": "dist/vision/three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "dist/vision/sim.js",
+      "bytes": 9641,
+      "sha256": "b1ae6558560a09fb339e381e69a83d3ddc38e8723a3c6c63b2485f75fee0a7f0"
+    },
+    {
+      "file": "dist/vision/chapters.js",
+      "bytes": 50667,
+      "sha256": "4291972b8a498aa6f7c1d1a792c9cd206c458f64865a194eb262caa292c04725"
+    },
+    {
+      "file": "dist/vision/vision.css",
+      "bytes": 19763,
+      "sha256": "157757c223e2f0d433632109f4aab793e9895155d04502336fe63ad6f4762161"
+    },
+    {
+      "file": "dist/vision/app.js",
+      "bytes": 14378,
+      "sha256": "2f7b3ddeeed89d17c3fe0d0f0deb8a036954d677b7e9f3efc7e8321fe7c1fb0d"
     }
   ]
 }
