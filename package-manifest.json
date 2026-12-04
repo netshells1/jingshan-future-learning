@@ -1627,18 +1627,18 @@
     },
     {
       "file": "dist/plant/app.js",
-      "bytes": 21355,
-      "sha256": "3bb5d2be33435d610887b40e566954be10cc80e398686cae16f20e4890281f77"
+      "bytes": 22412,
+      "sha256": "e3884e39c8fd3399584eacc518bbdfa7691b9b0b4922afadd26f734f0d3f0b73"
     },
     {
       "file": "dist/plant/chapters-a.js",
-      "bytes": 61636,
-      "sha256": "c5bf3c1a1690296c8f1b55c26677f09f6067b7df4ef1af66f2e7881c327274d8"
+      "bytes": 66521,
+      "sha256": "5d9a777f36c325b60de66584b0bcc49639e48d8f3bbd9c90ce294a5466d0932b"
     },
     {
       "file": "dist/plant/chapters-b.js",
-      "bytes": 63459,
-      "sha256": "137b9fe31f7c65bdd1f58f6fb22dad5735c5d1699fa80afaf43eff7968868fdf"
+      "bytes": 66510,
+      "sha256": "50be3d9e5608800161150acebc0c77869b5ee6dcfe6f7956aa551f5fb2306b2a"
     },
     {
       "file": "dist/plant/env.js",
@@ -1652,13 +1652,13 @@
     },
     {
       "file": "dist/plant/plant.css",
-      "bytes": 15790,
-      "sha256": "fd96e853d90947e882a289c0aba23258c50aafe1721ea36ebad05622d844d3da"
+      "bytes": 16863,
+      "sha256": "4a9384cacdea3dcab2f388cd8e68dbbce4bc78e1865faa015884b7d22ae6a61d"
     },
     {
       "file": "dist/plant/plant.js",
-      "bytes": 48361,
-      "sha256": "f49ad34ac178b79abee5b63e735d06e7f21951d02e302bdb307c86da8b130684"
+      "bytes": 53740,
+      "sha256": "a0c2af3d8d0d9c5e255a5806508b0f4c6613a7cc5482d0ae53f18b79dfc7b75c"
     },
     {
       "file": "dist/plant/three.min.js",

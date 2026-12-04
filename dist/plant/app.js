@@ -179,6 +179,34 @@
       sec.appendChild(c);
       return c;
     },
+    micro(sec, draw, cap = '') {
+      const w = h('div', 'micro');
+      const c = h('canvas');
+      const f = h('em', '', cap);
+      w.append(c, f);
+      sec.appendChild(w);
+      let last = '';
+      return (key, ...args) => {
+        const dpr = Math.min(2, devicePixelRatio);
+        const W = c.clientWidth, H = c.clientHeight;
+        if (!W) return;
+        const k = `${key}|${W}`;
+        if (k === last) return;
+        last = k;
+        if (c.width !== W * dpr) { c.width = W * dpr; c.height = H * dpr; }
+        const g = c.getContext('2d');
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, W, H);
+        const t = draw(g, W, H, ...args);
+        if (typeof t === 'string') f.innerHTML = t;
+      };
+    },
+    steps(sec, items) {
+      const s = h('div', 'flow', items.map((t, i) => `<span><b>${i + 1}</b>${t}</span>`).join(''));
+      sec.appendChild(s);
+      const els = [...s.children];
+      return (k) => els.forEach((e, i) => { e.classList.toggle('done', i < k); e.classList.toggle('on', i === k); });
+    },
     note(sec, text, warn) {
       const n = h('div', 'note' + (warn ? ' warn' : ''), text);
       sec.appendChild(n);

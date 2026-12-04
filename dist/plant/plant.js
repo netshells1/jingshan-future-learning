@@ -83,12 +83,14 @@
     const nSec = kind === 'tri' ? 7 : 6;
     const sec = [];
     for (let i = 0; i < nSec; i++) {
-      const y0 = h * (.93 - i / nSec * .82);
+      const basal = kind === 'tri' && i === 0;
+      const y0 = basal ? h * .985 : h * (.93 - i / nSec * .82);
       for (const s of [-1, 1]) {
         const pts = [];
         for (let k = 0; k <= 12; k++) {
           const t = k / 12;
-          pts.push([mid + s * w * .44 * Math.pow(t, .85) * (1 - i * .03), y0 - h * (.05 + .13 * Math.pow(t, 1.4)) * (1 - i * .04)]);
+          if (basal) pts.push([mid + s * w * .4 * Math.sin(t * Math.PI * .62), y0 - h * .5 * Math.pow(t, 1.15)]);
+          else pts.push([mid + s * w * .44 * Math.pow(t, .85) * (1 - i * .03), y0 - h * (.05 + .13 * Math.pow(t, 1.4)) * (1 - i * .04)]);
         }
         sec.push({ pts, s, i });
       }
@@ -108,7 +110,7 @@
         g.quadraticCurveTo(x + s * 6, y + 14, x + s * (8 + R() * 6), y + 26 + R() * 8);
         g.stroke();
       }
-      vein(3.2 - i * .18, .62);
+      vein(kind === 'tri' && i === 0 ? 4.4 : 3.2 - i * .18, kind === 'tri' && i === 0 ? .75 : .62);
       g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
       pts.forEach(([x, y]) => g.lineTo(x, y));
       g.stroke();
@@ -146,19 +148,21 @@
   const LEAF_GEO = {};
   function leafGeo(kind) {
     if (LEAF_GEO[kind]) return LEAF_GEO[kind];
-    const nu = 26, nv = 14;
+    /* 三出复叶小叶：宽卵形，基部圆，先端渐尖；侧小叶（triL）偏斜不对称 */
+    const nu = 28, nv = 16;
     const pos = [], uv = [], idx = [];
-    const widthR = kind === 'uni' ? .78 : kind === 'cot' ? .62 : .66;
+    const widthR = kind === 'uni' ? .78 : kind === 'cot' ? .62 : .8;
     for (let i = 0; i <= nu; i++) {
       const u = i / nu;
       let f;
       if (kind === 'uni') f = Math.sin(Math.PI * Math.pow(.14 + .86 * u, .82));
       else if (kind === 'cot') f = Math.sin(Math.PI * Math.pow(u, .9)) * 1.0;
-      else f = Math.sin(Math.PI * Math.pow(u, .62));
-      if (kind !== 'cot' && u > .72) f *= Math.pow(1 - (u - .72) / .28, 1.35) * .88 + .12 * (1 - u) / .28;
+      else f = Math.min(Math.sin(Math.PI * Math.pow(u, .56)), Math.sqrt(Math.min(1, u / .1)) * .96 + .04);
+      if (kind !== 'cot' && u > .7) f *= Math.pow(1 - (u - .7) / .3, 1.45) * .9 + .1 * (1 - u) / .3;
       for (let j = 0; j <= nv; j++) {
         const v = j / nv * 2 - 1, av = Math.abs(v);
-        const x = v * f * widthR * .5;
+        let x = v * f * widthR * .5;
+        if (kind === 'triL') x *= v < 0 ? .78 : 1.14;
         let z = u;
         if (kind === 'uni') z -= .13 * av * Math.pow(1 - u, 4);
         let y = -.09 * v * v * f + .05 * Math.sin(u * Math.PI) - .1 * u * u;
@@ -191,7 +195,7 @@
   function leafMat(kind, green = 1, yellow = 0, brown = 0) {
     const key = `${kind}|${Math.round(green * 10)}|${Math.round(yellow * 10)}|${Math.round(brown * 10)}`;
     if (LEAF_MATS[key]) return LEAF_MATS[key];
-    const tk = kind === 'cot' ? 'uni' : kind;
+    const tk = kind === 'cot' ? 'uni' : kind === 'triL' ? 'tri' : kind;
     LEAF_TEX[tk] = LEAF_TEX[tk] || leafTexture(tk);
     const c = GREEN.clone().lerp(PALE, 1 - green).lerp(YELLOW, yellow * .85).lerp(BROWN, brown);
     const m = new THREE.MeshStandardMaterial({ map: LEAF_TEX[tk], bumpMap: LEAF_BUMP[tk], bumpScale: kind === 'cot' ? .004 : .012, color: c, roughness: .55, metalness: 0, side: THREE.DoubleSide });
@@ -309,15 +313,18 @@
   };
 
   /* ---------- 花 ---------- */
-  function petalGeo(w, l, cup = .2) {
-    return sharedGeo(`petal${w}|${l}|${cup}`, () => {
-      const g = new THREE.PlaneGeometry(1, 1, 10, 10);
+  function petalGeo(w, l, cup = .2, orb = false) {
+    return sharedGeo(`petal${w}|${l}|${cup}|${orb}`, () => {
+      const g = new THREE.PlaneGeometry(1, 1, 12, 12);
       const p = g.attributes.position;
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i), y = p.getY(i) + .5;
-        const f = Math.sin(Math.PI * Math.pow(clamp(y), .7)) * (1 - .12 * smooth(.85, 1, y) * (1 - Math.abs(x) * 2));
+        const f = orb
+          ? Math.max(.2, Math.sqrt(Math.max(0, 1 - Math.pow(1.85 * y - .95, 2))))
+          : Math.sin(Math.PI * Math.pow(clamp(y), .7)) * (1 - .12 * smooth(.85, 1, y) * (1 - Math.abs(x) * 2));
+        const notch = orb ? .07 * Math.pow(Math.max(0, 1 - Math.abs(x) * 4), 2) * smooth(.8, 1, y) : 0;
         const ruffle = .025 * Math.sin(x * 22) * smooth(.6, 1, y) * w;
-        p.setXYZ(i, x * f * w, y * l, -cup * (x * 2) * (x * 2) * w - .15 * y * y * l + ruffle);
+        p.setXYZ(i, x * f * w, (y - notch) * l, -cup * (x * 2) * (x * 2) * w - .15 * y * y * l + ruffle);
       }
       g.computeVertexNormals();
       return g;
@@ -375,8 +382,8 @@
     const brGeo = sharedGeo('bract', () => new THREE.SphereGeometry(1, 8, 6));
     [-1, 1].forEach((s) => {
       const br = new THREE.Mesh(brGeo, flowerMats.calyx());
-      br.scale.set(.1, .03, .2);
-      br.position.set(s * .2, 0, -.02);
+      br.scale.set(.13, .03, .27);
+      br.position.set(s * .17, 0, -.05);
       br.rotation.set(0, 0, s * .9);
       g.add(br);
     });
@@ -384,49 +391,51 @@
     ped.rotation.x = Math.PI / 2; ped.position.z = -.35;
     g.add(ped);
     const anchors = {};
-    const standard = new THREE.Mesh(petalGeo(1.05, .95, .25), pm);
-    standard.position.set(0, .05 + explode * .6, .32);
-    standard.rotation.x = -lerp(.2, 1.25, open) + wilt * .8 + explode * .2;
+    /* 旗瓣近圆形、顶端微凹，开放后向后反折；翼瓣倒卵形，比旗瓣长；龙骨瓣螺旋状卷曲 */
+    const standard = new THREE.Mesh(petalGeo(1.15, 1.0, .4, true), pm);
+    standard.position.set(0, .06 + explode * .6, .3);
+    standard.rotation.x = -lerp(.25, 1.45, open) + wilt * .9 + explode * .2;
     g.add(standard);
     anchors.standard = new V3(0, .6 + explode * .9, .5);
     [-1, 1].forEach((s) => {
-      const wing = new THREE.Mesh(petalGeo(.55, .7, .2), pm);
-      wing.position.set(s * (.18 + explode * .9), -.05 - explode * .1, .35);
-      wing.rotation.set(-.2 + wilt * .5, s * (.5 + .3 * open), s * -.5);
+      const wing = new THREE.Mesh(petalGeo(.6, 1.0, .22), pm);
+      wing.position.set(s * (.16 + explode * .9), -.04 - explode * .1, .34);
+      wing.rotation.set(-.05 + wilt * .5, s * (.42 + .28 * open), s * -.55);
       g.add(wing);
-      if (s > 0) anchors.wing = new V3(.6 + explode * .9, .05, .7);
+      if (s > 0) anchors.wing = new V3(.6 + explode * .9, .05, .8);
     });
     const keelPts = [];
-    for (let i = 0; i <= 10; i++) {
-      const a = i / 10 * Math.PI * 1.1;
-      keelPts.push(new V3(0, -.12 - Math.sin(a) * .28, .35 + (1 - Math.cos(a)) * .3 + i * .02).add(new V3(0, -explode * .7, explode * .2)));
+    const kp = new V3(0, -.08, .34);
+    let th = 0;
+    for (let i = 0; i <= 18; i++) {
+      const t = i / 18;
+      keelPts.push(kp.clone().add(new V3(0, -explode * .7, explode * .2)));
+      th += Math.PI * 1.8 / 18;
+      const ds = .085 * (1 - .5 * t);
+      kp.add(new V3(.013, -Math.sin(th) * ds, Math.cos(th) * ds));
     }
-    const keel = new THREE.Mesh(tube(keelPts, (t) => .14 * (1 - t * .55), 8), pm);
+    const keel = new THREE.Mesh(tube(keelPts, (t) => .13 * (1 - t * .62), 8), pm);
     g.add(keel);
-    anchors.keel = keelPts[6].clone();
+    anchors.keel = keelPts[7].clone();
     if (detail) {
-      const base = new V3(0, -.05 - explode * .2, .45);
+      /* 二体雄蕊（9 枚合生 + 1 枚离生）和花柱都随龙骨瓣一起螺旋卷曲 */
+      const raw = keelPts.map((p) => p.clone().sub(new V3(0, -explode * .7, explode * .2)));
+      const along = (n, off, lift) => raw.slice(0, n + 1).map((p, k) => p.clone().add(new V3(off, lift * k / n, 0)));
       for (let i = 0; i < 10; i++) {
-        const a = (i / 10 - .5) * .7;
-        const pts = [];
-        for (let k = 0; k <= 6; k++) {
-          const t = k / 6;
-          pts.push(new V3(Math.sin(a) * .1 * t, -Math.sin(t * Math.PI * .7) * .12, base.z + t * .55).add(new V3(0, base.y + explode * .35 * t, 0)));
-        }
+        const free = i === 9;
+        const pts = along(free ? 12 : 13, (i / 9 - .5) * .07, .02 + explode * (free ? .5 : .32));
         g.add(new THREE.Mesh(tube(pts, .016, 4, false), flowerMats.stamen()));
-        const an = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 6), flowerMats.anther());
-        an.position.copy(pts[6]);
+        const an = new THREE.Mesh(sharedGeo('anther', () => new THREE.SphereGeometry(.035, 8, 6)), flowerMats.anther());
+        an.position.copy(pts[pts.length - 1]);
         g.add(an);
-        if (i === 0) anchors.stamen = pts[6].clone();
+        if (i === 0) anchors.stamen = an.position.clone();
       }
-      const pis = [];
-      for (let k = 0; k <= 12; k++) {
-        const t = k / 12;
-        const coil = t > .6 ? (t - .6) * 2.5 : 0;
-        pis.push(new V3(.02, base.y + explode * .5 * t + Math.sin(coil * 3) * .05 * coil, base.z + t * .62 + Math.cos(coil * 3) * .02 * coil));
-      }
-      g.add(new THREE.Mesh(tube(pis, (t) => t < .5 ? .045 : .018, 6), flowerMats.pistil()));
-      anchors.pistil = pis[10].clone();
+      const pis = along(17, .0, explode * .75);
+      g.add(new THREE.Mesh(tube(pis, (t) => t < .4 ? .045 : .018, 6), flowerMats.pistil()));
+      const stg = new THREE.Mesh(sharedGeo('stigma', () => new THREE.SphereGeometry(.03, 8, 6)), flowerMats.pistil());
+      stg.position.copy(pis[17]);
+      g.add(stg);
+      anchors.pistil = pis[16].clone();
       anchors.ovary = pis[3].clone();
     }
     g.scale.setScalar(size);
@@ -594,10 +603,23 @@
         inter: (4.6 - k * .25) * vig * (1 + et * 1.6) * smooth(0, 70, age),
         leaf: (8.6 - k * .45) * vig * sz,
         sen: smooth(FLOWER_TE + 380 - k * 25, FLOWER_TE + 520 - k * 20, te),
-        az: k * 2.6 + (k % 2 ? Math.PI : 0),
+        az: (k % 2 ? 0 : Math.PI) + .25 + k * .3,
       });
     }
     s.nodes = nodes;
+    /* 第三片复叶展开（V3）后，下部叶腋的腋芽长成侧枝 */
+    s.branches = [];
+    if (L > 0) nodes.forEach((n) => {
+      if (n.k > 2) return;
+      const t0 = 150 + n.k * 35;
+      if (te < t0) return;
+      const age = te - t0;
+      s.branches.push({
+        node: n.k, sen: n.sen,
+        len: 7 * vig * smooth(0, 160, age),
+        leaves: [.45, 1].map((at, j) => ({ at, leaf: (5.8 - j * .9) * vig * smooth(0, 75, age - 15 - j * 50) })).filter((l) => l.leaf > .25),
+      });
+    });
     s.flowering = te >= FLOWER_TE;
     const racemes = [];
     let open = 0, dropped = 0, podN = 0, seedN = 0;
@@ -632,7 +654,8 @@
     s.racemes = racemes;
     s.open = open; s.dropped = dropped; s.pods = podN; s.seeds = seedN;
     s.bend = (c.side || 0) * .5 * smooth(0, 120, te) * (L > 0 ? 1 : 0);
-    s.mature = racemes.some((r) => r.fl.some((f) => f.kind === 'pod' && f.ripe > .9));
+    const podRipe = racemes.flatMap((r) => r.fl.filter((f) => f.kind === 'pod').map((f) => f.ripe));
+    s.mature = podRipe.length > 0 && podRipe.filter((v) => v > .9).length * 2 >= podRipe.length;
     return s;
   };
 
@@ -726,6 +749,8 @@
       const segs = [{ len: s.epi, uni: true }].concat(s.nodes.map((n) => ({ len: n.inter, node: n })));
       segs.forEach((sg, si) => {
         const nsub = 4;
+        const prev = si > 1 && segs[si - 1].node;
+        if (prev) d = d.clone().add(new V3(-Math.sin(prev.az) * .09, 0, -Math.cos(prev.az) * .09)).normalize();
         for (let i = 1; i <= nsub; i++) {
           d.applyAxisAngle(new V3(0, 0, 1), -bendStep / nsub);
           d.applyAxisAngle(new V3(1, 0, 0), wilt * .03);
@@ -753,11 +778,48 @@
       };
       const stipule = (p, az, sz) => {
         if (leafless || sz < .05) return;
-        const st = new THREE.Mesh(leafGeo('cot'), leafMat('cot', green * .9, yellow, 0));
-        st.scale.set(sz * .9, sz * 1.4, sz * 1.6);
-        orientLeaf(st, new V3(Math.sin(az) * .5, 1, Math.cos(az) * .5), 0, 0);
-        st.position.copy(p);
-        g.add(st);
+        const dv = new V3(Math.sin(az) * .45, 1, Math.cos(az) * .45).normalize();
+        blob(p.clone().addScaledVector(dv, sz * .7), sz * .3, sz * .85, sz * .09, petMat, dv);
+      };
+      /* 三出复叶：叶柄基部有叶枕，叶轴伸向顶小叶；侧小叶对生、偏斜，小叶基部有小托叶 */
+      const addTri = (np, az, L, sen, kk) => {
+        const pl = L * .85;
+        const pd = new V3(Math.sin(az), .7 - wilt * .8 - sen * .3, Math.cos(az)).normalize();
+        const pp = [np.clone()];
+        for (let i = 1; i <= 5; i++) pp.push(np.clone().addScaledVector(pd, pl * i / 5).add(new V3(0, -(wilt * .5 + .12) * pl * (i / 5) ** 2, 0)));
+        const pr = .045 + L * .0035;
+        blob(np.clone().addScaledVector(pd, .16), pr * 1.7, pr * 3.1, pr * 1.7, pvMat, pd);
+        if (leafless) { g.add(new THREE.Mesh(tube(pp.slice(0, 2), pr, 5), petMat)); return null; }
+        g.add(new THREE.Mesh(tube(pp, (t) => pr * (1.2 - t * .3), 6, false), petMat));
+        stipule(np, az + .5, L * .045);
+        stipule(np, az - .5, L * .045);
+        const end = pp[5];
+        const fwd = new V3(pd.x, 0, pd.z).normalize();
+        const tEnd = end.clone().addScaledVector(fwd, L * .3).add(new V3(0, -L * .02 - wilt * L * .08, 0));
+        g.add(new THREE.Mesh(tube([end, end.clone().lerp(tEnd, .5).add(new V3(0, .05, 0)), tEnd], pr * .8, 5, false), petMat));
+        blob(end, pr * 1.3, pr * 1.6, pr * 1.3, pvMat, pd);
+        const yel = Math.max(yellow, sen * .9), brn = sen > .7 ? (sen - .7) * 2 : 0;
+        const mT = leafMat('tri', green, yel, brn), mL = leafMat('triL', green, yel, brn);
+        const out = { mid: end.clone().addScaledVector(fwd, L * .6) };
+        [[0, 1, tEnd], [-1, .82, end], [1, .82, end]].forEach(([sd, k, at], li) => {
+          const lf = new THREE.Mesh(leafGeo(li ? 'triL' : 'tri'), li ? mL : mT);
+          const sc = L * k;
+          lf.scale.set(sd < 0 ? -sc : sc, sc, sc);
+          const ld = fwd.clone().applyAxisAngle(new V3(0, 1, 0), sd * 1.4);
+          ld.y = -.4 - wilt * 1.1 - sen * .4 + (li === 0 ? .14 : 0);
+          ld.normalize();
+          orientLeaf(lf, ld, sd * .45 + Math.sin(kk * 1.7) * .22, 0);
+          const base = at.clone().addScaledVector(ld, .22);
+          g.add(new THREE.Mesh(tube([at, base], pr * .7, 5, false), petMat));
+          blob(base, pr * 1.1, pr * 1.9, pr * 1.1, pvMat, ld);
+          const sp = (li ? [sd] : [-1, 1]);
+          sp.forEach((ss) => blob(base.clone().add(new V3(0, .03, 0)), .02, .16 + L * .004, .02, petMat, new V3(Math.cos(az) * ss * .6, .8, -Math.sin(az) * ss * .6)));
+          lf.position.copy(base);
+          lf.castShadow = true;
+          g.add(lf);
+          if (li === 0) out.leaf = base.clone().addScaledVector(ld, L * .5);
+        });
+        return out;
       };
       nodePos.forEach(({ p: np, d: nd, sg }, ni) => {
         const nr = Math.max(.05, thick * (.92 - (ni + 1) * .07));
@@ -788,37 +850,30 @@
         }
         const n = sg.node;
         if (n.leaf < .25) return;
-        const pl = n.leaf * .85;
-        const pd = new V3(Math.sin(n.az), .7 - wilt * .8 - n.sen * .3, Math.cos(n.az)).normalize();
-        const pp = [np.clone()];
-        for (let i = 1; i <= 5; i++) pp.push(np.clone().addScaledVector(pd, pl * i / 5).add(new V3(0, -(wilt * .5 + .12) * pl * (i / 5) ** 2, 0)));
-        if (!leafless || n.k > 50) g.add(new THREE.Mesh(tube(pp, .065, 5, false), petMat));
-        else g.add(new THREE.Mesh(tube(pp.slice(0, 2), .06, 5), petMat));
-        const end = pp[pp.length - 1];
-        const fwd = new V3(pd.x, 0, pd.z).normalize();
-        blob(np.clone().addScaledVector(pd, .16), .11, .2, .11, pvMat, pd);
-        stipule(np, n.az + .5, n.leaf * .045);
-        stipule(np, n.az - .5, n.leaf * .045);
-        const lm = leafMat('tri', green, Math.max(yellow, n.sen * .9), n.sen > .7 ? (n.sen - .7) * 2 : 0);
-        const leaflets = [[0, 1], [-1, .86], [1, .86]];
-        leaflets.forEach(([sd, k], li) => {
-          const lf = new THREE.Mesh(leafGeo('tri'), lm);
-          lf.scale.setScalar(n.leaf * k);
-          const yaw = sd * 1.25;
-          const ld = fwd.clone().applyAxisAngle(new V3(0, 1, 0), yaw);
-          ld.y = -.42 - wilt * 1.1 - n.sen * .4 + (li === 0 ? .12 : 0);
-          ld.normalize();
-          orientLeaf(lf, ld, sd * .5 + Math.sin(n.k * 1.7) * .25, 0);
-          lf.position.copy(end).addScaledVector(fwd, li === 0 ? n.leaf * .12 : 0);
-          lf.castShadow = true;
-          if (!leafless) {
-            g.add(lf);
-            blob(lf.position, .07, .13, .07, pvMat, ld);
-            if (li === 0) g.add(new THREE.Mesh(tube([end, end.clone().lerp(lf.position, .5).add(new V3(0, .04, 0)), lf.position], .045, 5, false), petMat));
-          }
-          if (li === 0 && !anchors.leaf && ni >= 2) anchors.leaf = lf.position.clone().addScaledVector(ld, n.leaf * .5);
+        const t = addTri(np, n.az, n.leaf, n.sen, n.k);
+        if (t && !anchors.leaf && ni >= 2) anchors.leaf = t.leaf;
+        if (ni === 1) anchors.trifoliate = t ? t.mid : np.clone();
+      });
+
+      /* 侧枝：从下部叶腋长出，枝上再生复叶 */
+      (s.branches || []).forEach((b) => {
+        const np = nodePos.find((x) => x.sg.node && x.sg.node.k === b.node);
+        if (!np || b.len < .3) return;
+        const azb = np.sg.node.az + (b.node % 2 ? .75 : -.75);
+        const bd = new V3(Math.sin(azb) * .78, .62, Math.cos(azb) * .78).normalize();
+        const bp = [];
+        for (let i = 0; i <= 6; i++) {
+          const t = i / 6;
+          bp.push(np.p.clone().addScaledVector(bd, b.len * t).add(new V3(0, b.len * .38 * t * t - wilt * b.len * .1 * t, 0)));
+        }
+        const br0 = Math.max(.05, thick * .55);
+        g.add(new THREE.Mesh(tube(bp, (t) => br0 * (1 - t * .45), 6), sm));
+        blob(np.p, br0 * 1.5, br0 * 1.8, br0 * 1.5, petMat, bd);
+        b.leaves.forEach((l, j) => {
+          const p = bp[Math.round(l.at * 6)];
+          addTri(p, azb + (j % 2 ? -1.3 : 1.3), l.leaf, b.sen, b.node * 10 + j);
         });
-        if (ni === 1) anchors.trifoliate = end.clone().addScaledVector(fwd, n.leaf * .6);
+        if (!anchors.branch) anchors.branch = bp[3].clone();
       });
 
       /* 花序 */
@@ -827,13 +882,19 @@
         if (!np) return;
         const az = (np.sg.node.az + Math.PI * .5) + (rc.terminal ? Math.PI : 0);
         const pd = new V3(Math.sin(az) * .8, .6, Math.cos(az) * .8).normalize();
+        /* 总状花序腋生，比叶短；花序梗顶端的短花轴上，花成对着生 */
         const base = rc.terminal ? anchors.bud.clone() : np.p.clone();
-        const pedEnd = base.clone().addScaledVector(pd, 2.2);
-        g.add(new THREE.Mesh(tube([base, base.clone().lerp(pedEnd, .5).add(new V3(0, .3, 0)), pedEnd], .045, 4, false), petMat));
+        const pedEnd = base.clone().addScaledVector(pd, rc.terminal ? 2.4 : 3.6);
+        const rEnd = pedEnd.clone().addScaledVector(pd, 1.3).add(new V3(0, .2, 0));
+        g.add(new THREE.Mesh(tube([base, base.clone().lerp(pedEnd, .5).add(new V3(0, .35, 0)), pedEnd, rEnd], (t) => .06 - t * .025, 5, false), petMat));
+        const sideV = new V3().crossVectors(pd, new V3(0, 1, 0)).normalize();
         rc.fl.forEach((f, fi) => {
           if (f.kind === 'drop') return;
-          const a = fi * 2.1 + ri;
-          const fp = pedEnd.clone().add(new V3(Math.sin(a) * .5, -fi * .25, Math.cos(a) * .5));
+          const sd = fi % 2 ? 1 : -1;
+          const a = az + sd * .9;
+          const on = pedEnd.clone().lerp(rEnd, .2 + Math.floor(fi / 2) * .6);
+          const fp = on.clone().addScaledVector(sideV, sd * .55).add(new V3(0, -.12, 0));
+          g.add(new THREE.Mesh(tube([on, on.clone().lerp(fp, .5).add(new V3(0, .06, 0)), fp], .025, 4, false), petMat));
           if (f.kind === 'pod') {
             const pod = PL.pod({ len: f.len, fill: f.fill, ripe: f.ripe, seeds: f.seeds, curve: .2 });
             pod.position.copy(fp);
@@ -952,8 +1013,13 @@
     return { x: last.x, y: last.y, ang: Math.atan2(last.y - p.y, last.x - p.x) };
   };
 
-  PL.buildRoots = function (roots, t, { z = 0, hairs = false, zJitter = .2, tipMark = false } = {}) {
+  PL.buildRoots = function (roots, t, { z = 0, hairs = false, zJitter = .2, tipMark = false, nodules = true } = {}) {
     const g = new THREE.Group();
+    /* 根瘤：根瘤菌侵入后约两周出现，集中在主根上部和上部侧根 */
+    const nod = nodules && roots[0] ? clamp((t - roots[0].t0 - 12) / 16) : 0;
+    const y0 = roots[0] ? roots[0].pts[0].y : 0;
+    const nodGeo = sharedGeo('nodule', () => new THREE.IcosahedronGeometry(1, 2));
+    const nodMat = mat('nodule', () => new THREE.MeshStandardMaterial({ color: new THREE.Color(0xc9a27e).convertSRGBToLinear(), roughness: .7 }));
     roots.forEach((r, ri) => {
       if (t < r.t0) return;
       const pts = [];
@@ -985,6 +1051,20 @@
       const span = (d0, d1, n) => { const o = []; for (let k = 0; k <= n; k++) o.push(at(lerp(d1, d0, k / n))); return o; };
       const radAt = (d) => r0 * (1 - (1 - d / Math.max(1e-6, back[0])) * .55);
       const total = back[0];
+      if (nod > 0 && r.order < 2 && pts[0].y > y0 - 9) {
+        const reach = Math.min(total * .8, r.order ? 6 : 5);
+        for (let d = r.order ? .5 : 1.2, k = 0; d < reach; d += .7 + PL.hash(ri, k) * .9, k++) {
+          const sz = (.09 + PL.hash(k, ri + 5) * .1) * nod * (r.order ? 1 : 1.25);
+          if (sz < .02) continue;
+          const p = at(total - d);
+          const a = PL.hash(ri * 3, k) * Math.PI * 2, off = radAt(total - d) * .85;
+          const b = new THREE.Mesh(nodGeo, nodMat);
+          b.position.set(p.x + Math.cos(a) * off, p.y + Math.sin(a) * off * .6, p.z + .1);
+          b.scale.set(sz, sz * .88, sz);
+          g.add(b);
+          if (!g.userData.nodule && r.order === 1) g.userData.nodule = b.position.clone();
+        }
+      }
       if (hairs && r.order === 0) {
         const hm = mat('hair', () => new THREE.LineBasicMaterial({ color: 0xfbf6ea, transparent: true, opacity: .7 }));
         const pos = [];
