@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从开关到 CPU · 瓦力怎么做决定</title>
+<link rel="stylesheet" href="./logic.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#/course/robot">← 返回课程</a>
+  <span class="brand">从开关到 CPU <em>瓦力怎么做决定</em></span>
+  <span class="flow-steps" aria-hidden="true"><b data-k="sense">感知</b><i></i><b data-k="judge">判断</b><i></i><b data-k="act">执行</b></span>
+  <span class="spacer"></span>
+  <button class="ghost" id="fullscreen" type="button">大屏</button>
+  <button class="ghost" id="reset" type="button">↺ 重来</button>
+</header>
+
+<nav class="chapters" id="chapters" aria-label="章节"></nav>
+
+<section class="story" id="story">
+  <div class="kicker"><b id="chNo">00</b><span id="chKicker"></span></div>
+  <h1 id="chTitle"></h1>
+  <div class="explain" id="chExplain"></div>
+  <div class="quick" id="quick"></div>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="上一章">‹</button>
+    <span id="pageNo">00 / 06</span>
+    <button type="button" id="next" aria-label="下一章">›</button>
+  </div>
+</section>
+
+<main class="board-wrap">
+  <div class="board-cap"><span id="boardTitle">电路板</span><em id="boardSub"></em></div>
+  <svg id="board" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="逻辑电路图，点击开关可以切换 0 和 1"></svg>
+  <div class="sig-legend"><span><i class="l1"></i>1 · 有信号</span><span><i class="l0"></i>0 · 没信号</span><span class="hint">点电路里的开关可以拨动</span></div>
+</main>
+
+<section class="arena-wrap">
+  <canvas id="arena" aria-label="瓦力所在的教室场地"></canvas>
+  <div class="arena-cap"><b>瓦力</b><span id="arenaCap">等待指令</span></div>
+  <div class="arena-hud" id="arenaHud"></div>
+</section>
+
+<aside class="panel" id="panel">
+  <div class="panel-head"><h2>信号记录</h2></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="conds" id="conds"></div>
+</aside>
+
+<script src="./three.min.js"></script>
+<script src="./circuit.js"></script>
+<script src="./robot.js"></script>
+<script src="./app.js"></script>
+<script src="./chapters.js"></script>
+</body>
+</html>

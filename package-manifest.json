@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 286,
+  "staticFiles": 293,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 599465,
-      "sha256": "f1c4e49f271b748807a96c8f4d80281eea084a0558bf7c09bd231e19f7bebc11"
+      "bytes": 599569,
+      "sha256": "1b67bcf339f69c810e5ce8b30ae272918965e7281c5477c9efa39f3e78c567bd"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1232,8 +1232,8 @@
     },
     {
       "file": "server/project-context.mjs",
-      "bytes": 28907,
-      "sha256": "ba7cdb4da03b88612e7f8afc89aaeb438e6e83d6256a90edbc4ecc6e763c2e24"
+      "bytes": 29660,
+      "sha256": "7b2d5414723f3552c346a2af0ad781a1b1e1ed385f592c5fdb5e3dd2136c85af"
     },
     {
       "file": "server/standalone.mjs",
@@ -1699,6 +1699,41 @@
       "file": "dist/vision/app.js",
       "bytes": 14378,
       "sha256": "2f7b3ddeeed89d17c3fe0d0f0deb8a036954d677b7e9f3efc7e8321fe7c1fb0d"
+    },
+    {
+      "file": "dist/logic/app.js",
+      "bytes": 8810,
+      "sha256": "8c70c613654df20871f5aa2d00e697d38635cf61eb3a9f64bf848fe6aa17f7d0"
+    },
+    {
+      "file": "dist/logic/chapters.js",
+      "bytes": 52717,
+      "sha256": "1d33745e40e230dbd3183e9fa7ec58ce55243a96269354bfd0748d7dba08e0db"
+    },
+    {
+      "file": "dist/logic/circuit.js",
+      "bytes": 7734,
+      "sha256": "1c17a399db2afd120c073ca69f872e55a160d691cb3db12eb14f2c498228708c"
+    },
+    {
+      "file": "dist/logic/index.html",
+      "bytes": 2401,
+      "sha256": "b766c6dda7f86ce9046816e77f39faf6d6b6cc4fcebaa0fc9993ba2b51e3cc58"
+    },
+    {
+      "file": "dist/logic/logic.css",
+      "bytes": 17587,
+      "sha256": "0060779f6f9bb0004a6f50d70561c4bf3c1a99f67e2d993df7babd8e3c915e27"
+    },
+    {
+      "file": "dist/logic/robot.js",
+      "bytes": 20763,
+      "sha256": "5aab111109f85b4d9b57be9487ba33c9a9ff8c04b0f2ad9b14b14e2540bb0ecd"
+    },
+    {
+      "file": "dist/logic/three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
     }
   ]
 }
