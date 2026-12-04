@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 293,
+  "staticFiles": 300,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 599569,
-      "sha256": "1b67bcf339f69c810e5ce8b30ae272918965e7281c5477c9efa39f3e78c567bd"
+      "bytes": 599673,
+      "sha256": "9c10daca373c566bf7ece63717f30f1cce483be543d5e43a6509d06d869eb8de"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -1232,8 +1232,8 @@
     },
     {
       "file": "server/project-context.mjs",
-      "bytes": 29660,
-      "sha256": "7b2d5414723f3552c346a2af0ad781a1b1e1ed385f592c5fdb5e3dd2136c85af"
+      "bytes": 30110,
+      "sha256": "43f10b7162aa3e4da1821006a8dac322369708578adb31cb2a4263ade9207d6d"
     },
     {
       "file": "server/standalone.mjs",
@@ -1732,6 +1732,41 @@
     },
     {
       "file": "dist/logic/three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "dist/mine/app.js",
+      "bytes": 15533,
+      "sha256": "6d6d0d22a29cddf07ce4e01b9c014791590e87da9455a54da0d57d9ad6d3877a"
+    },
+    {
+      "file": "dist/mine/chapters.js",
+      "bytes": 35578,
+      "sha256": "d46f58a3f4f6f84f53c46369ded7821ab331e3033076e4f097dceb8e82ff7c2f"
+    },
+    {
+      "file": "dist/mine/index.html",
+      "bytes": 2499,
+      "sha256": "51ebe77a08d03a7592151df5dbc1b795036c8eb277f333fa3007963981aa2720"
+    },
+    {
+      "file": "dist/mine/mine.css",
+      "bytes": 19279,
+      "sha256": "1fe8fbddf4205d95fcda978f2c51f64ff032120533a5bbdac2066c3d602b2d15"
+    },
+    {
+      "file": "dist/mine/scene.js",
+      "bytes": 24078,
+      "sha256": "a9c0521bc219e4359f936d5181f1bbc7305fa938596c4bfbdacde2f5c7a7c7f3"
+    },
+    {
+      "file": "dist/mine/sim.js",
+      "bytes": 8083,
+      "sha256": "04a0e9cebdd465c810b2aa427eb32e176dcbec492ebb39f497ad2370f69beab3"
+    },
+    {
+      "file": "dist/mine/three.min.js",
       "bytes": 603445,
       "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
     }

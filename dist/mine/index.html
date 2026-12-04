@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读懂环境的信号 · 矿井监测</title>
+<link rel="stylesheet" href="./mine.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#/course/mine">← 返回课程</a>
+  <span class="brand">读懂环境的信号 <em>矿井监测看板</em></span>
+  <span class="flow-steps" aria-hidden="true"><b data-k="read">对应点位</b><i></i><b data-k="trend">比较趋势</b><i></i><b data-k="confirm">确认恢复</b></span>
+  <span class="spacer"></span>
+  <span class="sim-tag">教学模拟数据</span>
+  <button class="ghost" id="fullscreen" type="button">大屏</button>
+  <button class="ghost" id="reset" type="button">↺ 重来</button>
+</header>
+
+<nav class="chapters" id="chapters" aria-label="章节"></nav>
+
+<section class="story" id="story">
+  <div class="kicker"><b id="chNo">00</b><span id="chKicker"></span></div>
+  <h1 id="chTitle"></h1>
+  <div class="explain" id="chExplain"></div>
+  <div class="quick" id="quick"></div>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="上一章">‹</button>
+    <span id="pageNo">00 / 04</span>
+    <button type="button" id="next" aria-label="下一章">›</button>
+  </div>
+</section>
+
+<main class="scene-wrap" id="sceneWrap">
+  <canvas id="scene" aria-label="三维巷道：进风巷、采煤工作面和回风巷，墙上装有监测传感器"></canvas>
+  <div class="tags" id="tags"></div>
+  <div class="scene-cap"><b>三维巷道</b><span id="sceneCap">剖切视图</span></div>
+  <div class="views" id="views"></div>
+  <div class="clock" id="clock"><small>系统时间</small><b>00:00</b><span id="clockSub">运行中</span></div>
+</main>
+
+<section class="trend-wrap">
+  <div class="trend-head"><span id="trendTitle">趋势</span><em id="trendSub"></em><span class="spacer"></span><span class="legend" id="trendLegend"></span></div>
+  <canvas id="trend" aria-label="选中传感器的读数趋势曲线"></canvas>
+</section>
+
+<aside class="panel" id="panel">
+  <div class="panel-head"><h2>监测看板</h2></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="conds" id="conds"></div>
+</aside>
+
+<script src="./three.min.js"></script>
+<script src="./sim.js"></script>
+<script src="./scene.js"></script>
+<script src="./app.js"></script>
+<script src="./chapters.js"></script>
+</body>
+</html>
