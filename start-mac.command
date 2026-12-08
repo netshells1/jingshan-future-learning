@@ -24,6 +24,8 @@ LOCK_DIR="$LOCAL_DIR/start.lock"
 
 PREFERRED_PORT="${JINGSHAN_PORT:-1430}"
 RUNNING_PORT=""
+RUNNING_PID=""
+RUNNING_CURRENT=0
 CHILD_PID=""
 LOCK_ACQUIRED=0
 
@@ -80,6 +82,8 @@ try {
 # 确认 .local 里记录的服务确实属于本目录并且仍在运行。
 check_running() {
   RUNNING_PORT=""
+  RUNNING_PID=""
+  RUNNING_CURRENT=0
   [ -f "$STATE" ] || return 1
   local app pid port root_id instance status command_line
   app="$(state_field app)"
@@ -93,12 +97,14 @@ check_running() {
   [ -n "$instance" ] || return 1
   if [ -n "$EXPECTED_ROOT_ID" ] && [ "$root_id" != "$EXPECTED_ROOT_ID" ]; then return 1; fi
   kill -0 "$pid" 2>/dev/null || return 1
-  command_line="$(ps -p "$pid" -o command= 2>/dev/null || true)"
+  command_line="$(LC_ALL=en_US.UTF-8 ps -p "$pid" -o command= 2>/dev/null || true)"
   case "$command_line" in *"$SERVER"*) ;; *) return 1 ;; esac
   status="$(curl -fsS --max-time 2 "http://127.0.0.1:$port/api/local-status" 2>/dev/null)" || return 1
   case "$status" in *"\"instanceId\":\"$instance\""*) ;; *) return 1 ;; esac
   case "$status" in *"\"rootId\":\"$root_id\""*) ;; *) return 1 ;; esac
   RUNNING_PORT="$port"
+  RUNNING_PID="$pid"
+  case "$status" in *"\"buildId\":\"$EXPECTED_BUILD_ID\""*) RUNNING_CURRENT=1 ;; esac
   return 0
 }
 
@@ -176,6 +182,11 @@ fi
 mkdir -p "$LOCAL_DIR" || fail "无法创建 .local 目录，请检查文件夹权限。"
 
 EXPECTED_ROOT_ID="$(root_identity)"
+EXPECTED_BUILD_ID="$("$NODE_BIN" -e '
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
+process.stdout.write(createHash("sha256").update(readFileSync(process.argv[1])).digest("hex"));
+' "$ROOT/package-manifest.json")" || fail "无法读取项目版本，请确认已拉取完整项目。"
 
 # ---- 复用已有服务或启动新服务 ----
 say "景山演示 · macOS 启动中…"
@@ -184,7 +195,7 @@ if ! acquire_lock; then
   say "另一个启动窗口正在准备演示，正在等待…"
   for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50; do
     sleep 0.5
-    if check_running; then
+    if check_running && [ "$RUNNING_CURRENT" = "1" ]; then
       say "演示已打开：http://127.0.0.1:$RUNNING_PORT/"
       open_browser "$RUNNING_PORT"
       exit 0
@@ -195,10 +206,20 @@ if ! acquire_lock; then
 fi
 
 if check_running; then
-  say "演示已在运行：http://127.0.0.1:$RUNNING_PORT/"
-  say "停止服务：./stop-mac.command"
-  open_browser "$RUNNING_PORT"
-  exit 0
+  if [ "$RUNNING_CURRENT" = "1" ]; then
+    say "演示已在运行：http://127.0.0.1:$RUNNING_PORT/"
+    say "停止服务：./stop-mac.command"
+    open_browser "$RUNNING_PORT"
+    exit 0
+  fi
+  say "检测到项目更新，正在切换到新版本…"
+  previous_pid="$RUNNING_PID"
+  kill -TERM "$previous_pid" 2>/dev/null || fail "无法停止本目录的旧演示服务。"
+  restart_deadline=$((SECONDS + 6))
+  while kill -0 "$previous_pid" 2>/dev/null; do
+    [ "$SECONDS" -lt "$restart_deadline" ] || fail "旧演示未能及时退出，请稍后重试。"
+    sleep 0.2
+  done
 fi
 
 # 清掉上次异常退出遗留的状态文件，避免停止脚本误判。
@@ -219,7 +240,7 @@ while [ "$SECONDS" -lt "$deadline" ]; do
     [ -s "$OUT_LOG" ] && tail -n 5 "$OUT_LOG" >&2
     fail "请查看 .local/server-error.log；若端口 ${PREFERRED_PORT}—${MAX_PORT} 均被占用，可尝试 JINGSHAN_PORT=1500 ./start-mac.command。"
   fi
-  if [ -f "$STATE" ] && [ "$(state_field pid)" = "$CHILD_PID" ] && check_running; then
+  if [ -f "$STATE" ] && [ "$(state_field pid)" = "$CHILD_PID" ] && check_running && [ "$RUNNING_CURRENT" = "1" ]; then
     CHILD_PID=""
     say "景山演示已启动：http://127.0.0.1:$RUNNING_PORT/"
     say "停止服务：./stop-mac.command"

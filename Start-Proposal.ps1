@@ -19,15 +19,23 @@ try {
     if (-not (Test-Path -LiteralPath $nodePath -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $root 'dist\index.html') -PathType Leaf)) {
         throw '文件不完整。请先把整个 ZIP 解压到一个文件夹，再双击启动景山演示.cmd。'
     }
+    $manifest = Join-Path $root 'package-manifest.json'
+    $expectedBuildId = (Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant()
     $state = Read-ProposalState $root
     if (Test-ProposalProcess $state $root) {
         $status = Get-ProposalStatus ([int]$state.port)
-        if ($status -and $status.rootId -eq $rootId -and $status.instanceId -eq $state.instanceId) {
+        if (-not $status -or $status.rootId -ne $rootId -or $status.instanceId -ne $state.instanceId) {
+            throw '本目录的服务仍在启动或暂时无响应。请稍候重试。'
+        }
+        if ($status.buildId -eq $expectedBuildId) {
             if (-not $NoBrowser) { Start-Process ('http://127.0.0.1:{0}/' -f [int]$state.port) }
             Write-Host ('演示已打开：http://127.0.0.1:{0}/' -f [int]$state.port)
             exit 0
         }
-        throw '本目录的服务仍在启动或暂时无响应。请稍候重试，或使用停止景山演示.cmd后重新启动。'
+        Write-Host '检测到项目更新，正在切换到新版本…'
+        $oldProcess = Get-Process -Id ([int]$state.pid)
+        Stop-Process -InputObject $oldProcess -ErrorAction Stop
+        if (-not $oldProcess.WaitForExit(6000)) { throw '旧演示未能及时退出，请稍后重试。' }
     }
     New-Item -ItemType Directory -Path $localDirectory -Force | Out-Null
     $process = Start-Process -FilePath $nodePath -ArgumentList ('"{0}" --port {1} --max-port {2}' -f $serverPath, $Port, ($Port + 10)) -WorkingDirectory $root -WindowStyle Hidden -PassThru `
@@ -40,7 +48,7 @@ try {
         $state = Read-ProposalState $root
         if (-not $state -or [int]$state.pid -ne $process.Id) { continue }
         $status = Get-ProposalStatus ([int]$state.port)
-        if ($status -and $status.rootId -eq $rootId -and $status.instanceId -eq $state.instanceId -and (Test-ProposalProcess $state $root)) {
+        if ($status -and $status.rootId -eq $rootId -and $status.instanceId -eq $state.instanceId -and $status.buildId -eq $expectedBuildId -and (Test-ProposalProcess $state $root)) {
             if (-not $NoBrowser) { Start-Process ('http://127.0.0.1:{0}/' -f [int]$state.port) }
             Write-Host ('演示已打开：http://127.0.0.1:{0}/' -f [int]$state.port)
             exit 0

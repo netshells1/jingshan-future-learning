@@ -1,7 +1,7 @@
 {
   "format": "jingshan-windows-package",
   "version": 1,
-  "builtAt": "2026-12-08T07:34:28.046Z",
+  "builtAt": "2026-12-08T07:41:14.981Z",
   "runtime": {
     "version": "v24.22.0",
     "platform": "win32",
@@ -1237,8 +1237,8 @@
     },
     {
       "file": "server/standalone.mjs",
-      "bytes": 7372,
-      "sha256": "4af11e3965656b11681a8669090db2ad50f53bda72c9b932419473880ea0c917"
+      "bytes": 8175,
+      "sha256": "0dd507c2badf2d8c47c99bbb5d88038480cab1f3c21db7763c86d2c662676159"
     },
     {
       "file": "server/static-files.mjs",
@@ -1267,8 +1267,8 @@
     },
     {
       "file": "Start-Proposal.ps1",
-      "bytes": 3225,
-      "sha256": "57c289833245412482b7f8990bec240b8f7346e8ee6441cac3f3934531ef033d"
+      "bytes": 3756,
+      "sha256": "93b484b780a312f0a3e2752041969e017d03474a5fd84c15b646098ebf9cb103"
     },
     {
       "file": "Stop-Proposal.ps1",

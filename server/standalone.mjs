@@ -36,7 +36,24 @@ export async function createStandaloneServer({
   projectRoot = fileURLToPath(new URL('../', import.meta.url)),
   environment = process.env, readCredential, fetchImpl,
 } = {}) {
-  const assets = await staticAllowlist(join(projectRoot, 'dist'));
+  const distDirectory = join(projectRoot, 'dist');
+  let assets = await staticAllowlist(distDirectory);
+  let rescan;
+  const packageManifest = await readFile(join(projectRoot, 'package-manifest.json')).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  const buildId = packageManifest ? createHash('sha256').update(packageManifest).digest('hex') : null;
+
+  async function lookupAsset(route) {
+    const current = assets.get(route);
+    if (current || !Object.hasOwn(STATIC_TYPES, extname(route).toLowerCase())) return current;
+    // New lessons may appear in dist after a pull while the exhibition is running.
+    rescan ??= staticAllowlist(distDirectory).then((updated) => { assets = updated; })
+      .finally(() => { rescan = undefined; });
+    await rescan;
+    return assets.get(route);
+  }
   const rootId = projectIdentity(projectRoot);
   const instanceId = randomUUID();
   const chat = createXiaojingMiddleware({
@@ -60,7 +77,7 @@ export async function createStandaloneServer({
         }
         if (route === '/api/local-status' && request.method === 'GET') {
           sendJson(response, 200, {
-            app: 'jingshan-proposal', version: 1, rootId, instanceId,
+            app: 'jingshan-proposal', version: 1, rootId, instanceId, buildId,
             pid: process.pid, port: server.address()?.port,
           });
           return;
@@ -70,7 +87,7 @@ export async function createStandaloneServer({
           return;
         }
         if (route === '/') route = '/index.html';
-        const asset = assets.get(route);
+        const asset = await lookupAsset(route);
         if (!asset) {
           sendJson(response, 404, { error: { code: 'NOT_FOUND', message: '未找到该资源。' } });
           return;
