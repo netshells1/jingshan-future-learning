@@ -16,44 +16,65 @@
     return t;
   }
 
-  /* 垫圈的三维模型：外圆（可带缺口）减去内孔，表面贴上划痕和油污 */
-  const steelMat = new THREE.MeshStandardMaterial({ color: lin(0x8d969e), roughness: .3, metalness: .9 });
+  /* 垫圈：外圆（可带缺口）减内孔。关闭 bevel，内外圈同分段，避免入箱时侧面闪裂 */
+  const steelMat = new THREE.MeshStandardMaterial({ color: lin(0x8d969e), roughness: .32, metalness: .88 });
   const stainMat = new THREE.MeshBasicMaterial({ color: 0x3a2a12, transparent: true, opacity: .78, depthWrite: false });
   const scratchMat = new THREE.MeshBasicMaterial({ color: 0xf4f7fa });
+  const THICK = .2;
   VS.partMesh = (p) => {
     const { R, RI } = VS.GEO;
+    const n = 128;
     const sh = new THREE.Shape();
-    const n = 96;
     for (let k = 0; k <= n; k++) {
       const a = k / n * Math.PI * 2;
       let r = R;
       if (p.notch) {
-        const half = p.notch.w / 2 / R, d = Math.atan2(Math.sin(a - p.notch.ang), Math.cos(a - p.notch.ang));
-        if (Math.abs(d) < half) { const q = d / half; r = R - p.notch.depth * Math.sqrt(1 - q * q); }
+        const half = Math.max(.02, p.notch.w / 2 / R);
+        const d = Math.atan2(Math.sin(a - p.notch.ang), Math.cos(a - p.notch.ang));
+        if (Math.abs(d) < half) {
+          const q = d / half;
+          r = R - p.notch.depth * Math.pow(Math.cos(q * Math.PI / 2), 2);
+        }
       }
       const x = Math.cos(a) * r * MM, y = Math.sin(a) * r * MM;
       if (k === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
     }
     const hole = new THREE.Path();
-    hole.absarc(0, 0, RI * MM, 0, Math.PI * 2, true);
+    for (let k = 0; k <= n; k++) {
+      const a = -k / n * Math.PI * 2;
+      const x = Math.cos(a) * RI * MM, y = Math.sin(a) * RI * MM;
+      if (k === 0) hole.moveTo(x, y); else hole.lineTo(x, y);
+    }
     sh.holes.push(hole);
-    const g = new THREE.ExtrudeGeometry(sh, { depth: .2, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 48 });
+    const g = new THREE.ExtrudeGeometry(sh, { depth: THICK, bevelEnabled: false, curveSegments: n, steps: 1 });
     g.rotateX(-Math.PI / 2);
+    g.computeVertexNormals();
     const grp = new THREE.Group();
-    grp.add(new THREE.Mesh(g, steelMat));
-    const top = .232;
-    p.scratches.forEach((s) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(s.len * MM, Math.max(.018, s.w * MM * 1.6)), scratchMat);
+    const body = new THREE.Mesh(g, steelMat.clone());
+    body.castShadow = false;
+    grp.add(body);
+    const top = THICK + .001;
+    (p.scratches || []).forEach((s) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(s.len * MM, Math.max(.018, s.w * MM * 1.6)), scratchMat.clone());
       m.rotation.x = -Math.PI / 2; m.rotation.z = s.ang;
       m.position.set(s.x * MM, top, -s.y * MM);
       grp.add(m);
     });
-    p.stains.forEach((s) => {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(s.r * MM, 28), stainMat);
+    (p.stains || []).forEach((s) => {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(s.r * MM, 32), stainMat.clone());
       m.rotation.x = -Math.PI / 2;
       m.position.set(s.x * MM, top + .002, -s.y * MM);
       grp.add(m);
     });
+    grp.userData.dispose = () => {
+      grp.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) {
+          if (Array.isArray(o.material)) o.material.forEach((m) => m.dispose());
+          else o.material.dispose();
+        }
+      });
+    };
     return grp;
   };
 
@@ -156,7 +177,7 @@
       o.set(0);
       return o;
     };
-    const binMat = (c) => new THREE.MeshStandardMaterial({ color: lin(c), roughness: .7, metalness: .1, transparent: true, opacity: .85 });
+    const binMat = (c) => new THREE.MeshStandardMaterial({ color: lin(c), roughness: .7, metalness: .1, transparent: true, opacity: .72, depthWrite: false });
     const bin = (x, z, c) => {
       const g = new THREE.Group();
       const m = binMat(c);
@@ -214,7 +235,14 @@
     /* ---------- 零件流 ---------- */
     const line = { items: [], feed: null, speed: 2.4, gap: 3.4, next: 0, single: null, run: true };
     const holder = new THREE.Group(); scene.add(holder);
-    const clearLine = () => { line.items.forEach((it) => holder.remove(it.mesh)); line.items = []; };
+    const dropOf = (route) => route === 'reject' ? { x: 6, z: 3.35, y: -.95 }
+      : route === 'review' ? { x: 10.5, z: -3.35, y: -.95 }
+      : { x: 16.6, z: 0, y: -1.55 };
+    const disposeItem = (it) => {
+      holder.remove(it.mesh);
+      if (it.mesh.userData.dispose) it.mesh.userData.dispose();
+    };
+    const clearLine = () => { line.items.forEach(disposeItem); line.items = []; };
     S.single = (p) => {
       clearLine(); line.feed = null;
       if (!p) return;
@@ -305,16 +333,63 @@
           if (x0 < 0 && it.x >= 0) { it.route = f.route(it.p); flash = 1; if (f.onShot) f.onShot(it.p, it.route); }
           if (it.route === 'reject' && x0 < 6 && it.x >= 6) { it.x = 6; it.st = 'push'; it.t = 0; it.side = 1; anim.rej = 1; }
           if (it.route === 'review' && x0 < 10.5 && it.x >= 10.5) { it.x = 10.5; it.st = 'push'; it.t = 0; it.side = -1; anim.rev = 1; }
-          if (it.x > BL / 2) { it.st = 'fall'; it.t = 0; it.vz = 0; }
+          if (it.x > BL / 2 - .2) {
+            const d = dropOf('pass');
+            it.st = 'fall'; it.t = 0; it.side = it.side || 0;
+            it.from = { x: it.x, y: it.y, z: it.z };
+            it.to = d;
+          }
         } else if (it.st === 'push') {
           it.t += dt;
-          it.z += it.side * dt * 9;
-          if (Math.abs(it.z) > BW / 2 + .3) { it.st = 'fall'; it.t = 0; }
+          const pushZ = it.side * (BW / 2 + .55);
+          it.z += (pushZ - it.z) * Math.min(1, dt * 7);
+          it.x += ( (it.route === 'reject' ? 6 : 10.5) - it.x) * Math.min(1, dt * 4);
+          if (Math.abs(it.z) >= BW / 2 + .45 || it.t > .35) {
+            const d = dropOf(it.route);
+            it.st = 'fall'; it.t = 0;
+            it.from = { x: it.x, y: it.y, z: it.z };
+            it.to = d;
+          }
         } else if (it.st === 'fall') {
           it.t += dt;
-          if (Math.abs(it.z) > 1) it.z += it.side * dt * 1.5; else it.x += dt * 2.5;
-          it.y -= dt * (2 + it.t * 14);
-          if (it.y < -1.4) { holder.remove(it.mesh); line.items.splice(i, 1); if (f && f.onDone) f.onDone(it.p, it.route); continue; }
+          const dur = .55;
+          const u = Math.min(1, it.t / dur);
+          const e = 1 - Math.pow(1 - u, 3);
+          const f0 = it.from || { x: it.x, y: it.y, z: it.z };
+          const t0 = it.to || dropOf(it.route || 'pass');
+          it.x = f0.x + (t0.x - f0.x) * e;
+          it.z = f0.z + (t0.z - f0.z) * e;
+          /* 抛物线落入箱心，避免贴箱壁被透明面切开 */
+          const arc = Math.sin(u * Math.PI) * .38;
+          it.y = f0.y + (t0.y - f0.y) * e + arc * (1 - e);
+          const spin = it.side || (it.route === 'pass' ? .35 : 1);
+          it.mesh.rotation.x = e * .5 * spin;
+          it.mesh.rotation.z = e * .22 * spin;
+          const fade = u < .55 ? 1 : 1 - (u - .55) / .45;
+          it.mesh.scale.setScalar(.5 + .5 * fade);
+          if (!it._fadeReady) {
+            it._fadeReady = true;
+            it.mesh.traverse((o) => {
+              if (!o.isMesh || !o.material) return;
+              (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+                m.transparent = true;
+                m.userData.baseOpacity = m.opacity == null ? 1 : m.opacity;
+              });
+            });
+          }
+          it.mesh.traverse((o) => {
+            if (!o.isMesh || !o.material) return;
+            (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+              m.opacity = (m.userData.baseOpacity == null ? 1 : m.userData.baseOpacity) * fade;
+              m.depthWrite = fade > .8;
+            });
+          });
+          if (u >= 1) {
+            disposeItem(it);
+            line.items.splice(i, 1);
+            if (f && f.onDone) f.onDone(it.p, it.route);
+            continue;
+          }
         }
         it.mesh.position.set(it.x, it.y, it.z);
       }

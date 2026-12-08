@@ -1672,8 +1672,8 @@
     },
     {
       "file": "dist/vision/scene.js",
-      "bytes": 19399,
-      "sha256": "a2aefc8a442aa5c8a5a90c2ec789a60cae7719bfd3de3a476d2feffadad6ed34"
+      "bytes": 22322,
+      "sha256": "e3148aec75520138bbfc002e288828c5db2e32214e450314d0b1f104e4270aec"
     },
     {
       "file": "dist/vision/three.min.js",
