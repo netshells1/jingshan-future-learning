@@ -1344,5 +1344,34 @@
     "defaultSource": "/media/manuscript-reference/water-reference.png",
     "course": "water",
     "previewSource": "/media/manuscript-reference/water-reference.png"
+  },
+  {
+    "id": "course.periodic.demo",
+    "group": "courses",
+    "section": "元素周期表",
+    "title": "默认演示",
+    "description": "元素周期表。上传图片或视频后，将在课程默认视图显示；恢复后继续使用原演示。",
+    "defaultKind": "builtin",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "course": "periodic",
+    "previewSource": "/media/manuscript-reference/periodic-reference.png"
+  },
+  {
+    "id": "course.periodic.reference",
+    "group": "courses",
+    "section": "元素周期表",
+    "title": "文档配图",
+    "description": "课程媒体左上角“文档配图”对应的位置。",
+    "defaultKind": "image",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "defaultSource": "/media/manuscript-reference/periodic-reference.png",
+    "course": "periodic",
+    "previewSource": "/media/manuscript-reference/periodic-reference.png"
   }
 ]

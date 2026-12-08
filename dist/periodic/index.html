@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>元素周期表 · 三维探究</title>
+<link rel="stylesheet" href="./periodic.css">
+</head>
+<body>
+<canvas id="scene" aria-label="三维元素周期表，可拖动旋转、滚轮缩放、点击元素查看特写"></canvas>
+<div class="vignette"></div>
+
+<header class="top">
+  <div class="top-row">
+    <a class="back" id="bBack" href="../#/course/periodic">← 返回课程</a>
+    <span class="brand">元素周期表 <em>三维探究</em></span>
+    <button class="ghost" id="fullscreen" type="button">大屏</button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="章节"></nav>
+</header>
+
+<section class="story" id="story">
+  <div class="kicker"><b id="chNo">01</b><span id="chKicker"></span></div>
+  <h1 id="chTitle"></h1>
+  <p class="by" id="chBy"></p>
+  <div class="explain">
+    <button class="explain-toggle" id="explainToggle" type="button" aria-expanded="true">讲解</button>
+    <p id="chExplain"></p>
+  </div>
+  <ul class="tasks" id="tasks"></ul>
+  <div class="quick" id="quick"></div>
+  <div class="pager">
+    <button type="button" id="prev" aria-label="上一章">‹</button>
+    <span id="pageNo">01 / 07</span>
+    <button type="button" id="next" aria-label="下一章">›</button>
+  </div>
+</section>
+
+<aside class="panel" id="panel">
+  <div id="modeView">
+    <div class="stats" id="stats"></div>
+    <div class="mode-body" id="modeBody"></div>
+    <div class="controls">
+      <div class="seg" id="modeTabs" role="tablist" aria-label="显示方式"></div>
+      <div class="seg" id="layoutTabs" role="tablist" aria-label="排布"></div>
+      <label class="group-pick">同族连线
+        <select id="groupSel"></select>
+      </label>
+    </div>
+  </div>
+  <div id="elementView" hidden></div>
+</aside>
+
+<p class="caption" id="caption"></p>
+<div class="tip" id="tip" hidden></div>
+
+<p class="cu-hint">点击任意位置返回</p>
+
+<script src="./three.min.js"></script>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

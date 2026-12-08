@@ -1,7 +1,7 @@
 {
   "format": "jingshan-windows-package",
   "version": 1,
-  "builtAt": "2026-12-01T03:15:35.705Z",
+  "builtAt": "2026-12-08T07:34:28.046Z",
   "runtime": {
     "version": "v24.22.0",
     "platform": "win32",
@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 300,
+  "staticFiles": 306,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,8 +22,8 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 599673,
-      "sha256": "9c10daca373c566bf7ece63717f30f1cce483be543d5e43a6509d06d869eb8de"
+      "bytes": 599566,
+      "sha256": "8bf91e69d40365c55716c488c9295b7ba09290a965c9cdbfd99e4b0ed4bdf4b9"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
@@ -512,8 +512,8 @@
     },
     {
       "file": "dist/media/manuscript-reference/manifest.json",
-      "bytes": 9429,
-      "sha256": "1f8b9ccda0a3c833da8c77e0fff491d9fde611b7450eb52cbcfbc4672d408bc6"
+      "bytes": 9813,
+      "sha256": "51f934bc7360591b427fa586be802a13def1adab6784a99708d00af6142b0e35"
     },
     {
       "file": "dist/media/manuscript-reference/mentor-review.png",
@@ -523,7 +523,7 @@
     {
       "file": "dist/media/manuscript-reference/menu-demo.gif",
       "bytes": 12108837,
-      "sha256": "a950aae45098d9787e56d1b9142dec866dd7efc7287f5b5040da704f386f2f49"
+      "sha256": "c6a3f92a21a4d0c7da64f93cec28e464fb2f944c8ae8609a75e5164715e7758b"
     },
     {
       "file": "dist/media/manuscript-reference/mine-reference.png",
@@ -1252,13 +1252,13 @@
     },
     {
       "file": "shared/course-text-sections.json",
-      "bytes": 47080,
-      "sha256": "f7bab843d5d4f204d89e53471ea0232c88374ffceb1e2da26df314f5a5b70c42"
+      "bytes": 49253,
+      "sha256": "d80b0d7517e62023c7e720439422d6e60790f6a617f508d01c405b298feb17f2"
     },
     {
       "file": "shared/media-slots.json",
-      "bytes": 43723,
-      "sha256": "24bb4595b82b6d6e950cc5568fdb2663cbed6dc93bda1e73a4cb4eb9ad9d1c04"
+      "bytes": 44709,
+      "sha256": "638bded28cec85fd6ffc8d0006b29785540eff1f70e6f0e5dd258553722db631"
     },
     {
       "file": "shared/text-sections.json",
@@ -1277,8 +1277,8 @@
     },
     {
       "file": "user-data/media-settings.json",
-      "bytes": 6503,
-      "sha256": "c9abe756a51d83699e7d90f67048b8ee222cd7b8642d1a94f609db256218988d"
+      "bytes": 6500,
+      "sha256": "8b760c2dcc5ab9a48226957444a3ed2b6c11bd646cf8da4cb3e5a0268a2efc7b"
     },
     {
       "file": "user-data/text-settings.json",
@@ -1442,8 +1442,8 @@
     },
     {
       "file": "dist/water-cycle/classroom.js",
-      "bytes": 57656,
-      "sha256": "74fc01ccacfd86687a0e6c33fac391ae4afe02c944d24ba7550f9b89a083764f"
+      "bytes": 57648,
+      "sha256": "d2e270fb1b13e5f782377ccfb6ba42973da49b84031a04c8bbf600e70e0518ae"
     },
     {
       "file": "dist/water-cycle/index.html",
@@ -1769,6 +1769,46 @@
       "file": "dist/mine/three.min.js",
       "bytes": 603445,
       "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "dist/media/manuscript-reference/periodic-reference.png",
+      "bytes": 1006377,
+      "sha256": "540d22b3d15353bb8ba6363ba1e0db2afcae89070ee5533d5514ab5010f3574a"
+    },
+    {
+      "file": "dist/periodic/app.js",
+      "bytes": 74406,
+      "sha256": "47b70e960bf0fceccffe83efd8692e10b157ec646eb51d597ec2d759bd8c6d26"
+    },
+    {
+      "file": "dist/periodic/data.js",
+      "bytes": 36218,
+      "sha256": "610aa9ef6ab390b8e89f6bcd90d7cf58ddaf2dc3569368f2c81a4abdd8d3caf4"
+    },
+    {
+      "file": "dist/periodic/index.html",
+      "bytes": 2133,
+      "sha256": "32f906aa7277026b3b56f090406dbdd08061dc6dae5f05fd008476f449a90115"
+    },
+    {
+      "file": "dist/periodic/periodic.css",
+      "bytes": 12908,
+      "sha256": "90089f5584deea3f7dfb366a5dd9cbee290c7e6f7b009973d77f4961a198494b"
+    },
+    {
+      "file": "dist/periodic/three.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "file": "user-data/media/4b10995023379de61d0bae1000166ada.jpg",
+      "bytes": 150967,
+      "sha256": "57572c2d3492358b6a8db4ab3aaeb8ac1e455410df801c56329e824b1b5c8aff"
+    },
+    {
+      "file": "user-data/media/acebedc89203c2c8c67508404f959ca0.jpg",
+      "bytes": 177782,
+      "sha256": "0e2f111657c1ffa81db8c3fa1b9cde2e9dd554aed5d06fe6d5236698486ec980"
     }
   ]
 }

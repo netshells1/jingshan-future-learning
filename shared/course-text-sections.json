@@ -1670,5 +1670,81 @@
         "maxLength": 240
       }
     ]
+  },
+  {
+    "id": "course.periodic",
+    "title": "元素周期表",
+    "group": "courses",
+    "chapter": "campus",
+    "page": 3,
+    "course": "periodic",
+    "fields": [
+      {
+        "id": "name",
+        "label": "课程名称",
+        "defaultText": "元素周期表",
+        "maxLength": 120
+      },
+      {
+        "id": "subtitle",
+        "label": "课程入口名称",
+        "defaultText": "元素周期表",
+        "maxLength": 120
+      },
+      {
+        "id": "headline",
+        "label": "介绍标题",
+        "defaultText": "118 种元素，一张会动的地图。",
+        "maxLength": 120
+      },
+      {
+        "id": "introduction",
+        "label": "课程介绍",
+        "defaultText": "在三维周期表中观察元素的类别、电子层、原子半径与电离能的周期性变化，拖动温度看物态转变，沿时间轴回顾元素被发现的历程。",
+        "maxLength": 1200
+      },
+      {
+        "id": "step.0.title",
+        "label": "学习环节 1",
+        "defaultText": "认识排布",
+        "maxLength": 120
+      },
+      {
+        "id": "step.1.title",
+        "label": "学习环节 2",
+        "defaultText": "发现趋势",
+        "maxLength": 120
+      },
+      {
+        "id": "step.2.title",
+        "label": "学习环节 3",
+        "defaultText": "联系生活",
+        "maxLength": 120
+      },
+      {
+        "id": "output",
+        "label": "作品成果",
+        "defaultText": "元素观察记录与规律说明",
+        "maxLength": 500
+      },
+      {
+        "id": "value",
+        "label": "学习价值",
+        "defaultText": "用可视化建立“结构决定性质”的化学观念，为后续实验探究和材料认识打下基础。",
+        "maxLength": 1200
+      },
+      {
+        "id": "agent",
+        "label": "小景支持说明",
+        "defaultText": "小景帮助查询元素数据、提示观察方向，并引导学生用数据说明规律。",
+        "maxLength": 800
+      },
+      {
+        "id": "arrangement",
+        "label": "课程安排",
+        "defaultText": "可复用课件 · 计入项目课时",
+        "maxLength": 240
+      }
+    ]
   }
 ]

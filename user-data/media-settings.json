@@ -93,23 +93,23 @@
     },
     "industry.scenes.ecology": {
       "id": "industry.scenes.ecology",
-      "url": "/user-media/0ff782406df27f8e31d3fe9b08f6b64b.svg",
-      "mime": "image/svg+xml",
+      "url": "/user-media/acebedc89203c2c8c67508404f959ca0.jpg",
+      "mime": "image/jpeg",
       "kind": "image",
-      "fileName": "8.svg",
+      "fileName": "生态环境观察.jpg",
       "fit": "cover",
       "position": "50% 50%",
-      "updatedAt": "2026-11-26T03:18:49.914Z"
+      "updatedAt": "2026-11-30T05:03:11.078Z"
     },
     "industry.scenes.agriculture": {
       "id": "industry.scenes.agriculture",
-      "url": "/user-media/95414f58752331196c4168d10d1dd6a6.png",
-      "mime": "image/png",
+      "url": "/user-media/4b10995023379de61d0bae1000166ada.jpg",
+      "mime": "image/jpeg",
       "kind": "image",
-      "fileName": "d0f3307f-e6ff-4b5d-b291-5b2460efcb82.png",
+      "fileName": "山区农业体验.jpg",
       "fit": "cover",
       "position": "50% 50%",
-      "updatedAt": "2026-11-26T03:18:49.917Z"
+      "updatedAt": "2026-11-30T05:03:11.033Z"
     },
     "industry.transfer": {
       "id": "industry.transfer",

@@ -86,6 +86,16 @@
     "caption": "图3-5  水循环与地层剖面"
   },
   {
+    "file": "periodic-reference.png",
+    "origin": "Screenshot of the local periodic-table lab (dist/periodic)",
+    "subject": "元素周期表三维探究",
+    "figure": "3-26",
+    "sha256": "540d22b3d15353bb8ba6363ba1e0db2afcae89070ee5533d5514ab5010f3574a",
+    "bytes": 1006377,
+    "transform": "none",
+    "caption": "图3-26  元素周期表三维探究"
+  },
+  {
     "file": "plantpal-demo.gif",
     "origin": "User-supplied proposal DOCX, word/media/image17.GIF",
     "subject": "PlantPal会说话的多肉",
@@ -160,7 +170,7 @@
     "origin": "User-supplied proposal DOCX, word/media/image32.GIF",
     "subject": "AI菜单助手",
     "figure": "3-25",
-    "sha256": "a950aae45098d9787e56d1b9142dec866dd7efc7287f5b5040da704f386f2f49",
+    "sha256": "c6a3f92a21a4d0c7da64f93cec28e464fb2f944c8ae8609a75e5164715e7758b",
     "bytes": 12108837,
     "transform": "none",
     "caption": "图3-25  营养三幕动图的「选」：餐盘待识别，八项指标尚未点亮"

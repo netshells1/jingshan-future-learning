@@ -1132,10 +1132,10 @@ document.addEventListener('keydown', event => {
 document.querySelector('.back').addEventListener('click', event => {
   if (!document.referrer || history.length < 2) return;
   try {
-    const previous = new URL(document.referrer);
-    if (previous.origin === location.origin && previous.pathname === new URL('../', location.href).pathname) {
-      event.preventDefault();
-      history.back();
+  const previous = new URL(document.referrer);
+  if (previous.origin === location.origin && previous.pathname === new URL('../', location.href).pathname) {
+    event.preventDefault();
+    history.back();
     }
   } catch {
     /* keep default */
