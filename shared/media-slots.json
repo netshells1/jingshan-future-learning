@@ -1373,5 +1373,63 @@
     "defaultSource": "/media/manuscript-reference/periodic-reference.png",
     "course": "periodic",
     "previewSource": "/media/manuscript-reference/periodic-reference.png"
+  },
+  {
+    "id": "course.function.demo",
+    "group": "courses",
+    "section": "函数图像演示",
+    "title": "默认演示",
+    "description": "函数图像交互课堂。上传图片或视频后，将在课程默认视图显示；恢复后继续使用原演示。",
+    "defaultKind": "builtin",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "course": "function",
+    "previewSource": "/media/manuscript-reference/function-reference.png"
+  },
+  {
+    "id": "course.function.reference",
+    "group": "courses",
+    "section": "函数图像演示",
+    "title": "文档配图",
+    "description": "课程媒体左上角“文档配图”对应的位置。",
+    "defaultKind": "image",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "defaultSource": "/media/manuscript-reference/function-reference.png",
+    "course": "function",
+    "previewSource": "/media/manuscript-reference/function-reference.png"
+  },
+  {
+    "id": "course.construct.demo",
+    "group": "courses",
+    "section": "尺规作图",
+    "title": "默认演示",
+    "description": "尺规作图交互课堂。上传图片或视频后，将在课程默认视图显示；恢复后继续使用原演示。",
+    "defaultKind": "builtin",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "course": "construct",
+    "previewSource": "/media/manuscript-reference/construct-reference.png"
+  },
+  {
+    "id": "course.construct.reference",
+    "group": "courses",
+    "section": "尺规作图",
+    "title": "文档配图",
+    "description": "课程媒体左上角“文档配图”对应的位置。",
+    "defaultKind": "image",
+    "fit": "contain",
+    "aspect": "800:620",
+    "chapter": "campus",
+    "page": 3,
+    "defaultSource": "/media/manuscript-reference/construct-reference.png",
+    "course": "construct",
+    "previewSource": "/media/manuscript-reference/construct-reference.png"
   }
 ]

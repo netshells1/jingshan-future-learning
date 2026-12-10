@@ -1746,5 +1746,157 @@
         "maxLength": 240
       }
     ]
+  },
+  {
+    "id": "course.function",
+    "title": "函数图像演示",
+    "group": "courses",
+    "chapter": "campus",
+    "page": 3,
+    "course": "function",
+    "fields": [
+      {
+        "id": "name",
+        "label": "课程名称",
+        "defaultText": "函数图像演示",
+        "maxLength": 120
+      },
+      {
+        "id": "subtitle",
+        "label": "课程入口名称",
+        "defaultText": "函数图像演示",
+        "maxLength": 120
+      },
+      {
+        "id": "headline",
+        "label": "介绍标题",
+        "defaultText": "拖动参数，看见函数怎样变形。",
+        "maxLength": 120
+      },
+      {
+        "id": "introduction",
+        "label": "课程介绍",
+        "defaultText": "从图像变换到导数、积分与零点，九个章节把高中函数放进同一交互画布，让抽象的式子变成可操作的图像。",
+        "maxLength": 1200
+      },
+      {
+        "id": "step.0.title",
+        "label": "学习环节 1",
+        "defaultText": "认识变换",
+        "maxLength": 120
+      },
+      {
+        "id": "step.1.title",
+        "label": "学习环节 2",
+        "defaultText": "观察性质",
+        "maxLength": 120
+      },
+      {
+        "id": "step.2.title",
+        "label": "学习环节 3",
+        "defaultText": "解释结论",
+        "maxLength": 120
+      },
+      {
+        "id": "output",
+        "label": "作品成果",
+        "defaultText": "函数图像观察与性质说明",
+        "maxLength": 500
+      },
+      {
+        "id": "value",
+        "label": "学习价值",
+        "defaultText": "建立“参数—图像—性质”的对应关系，用可视化理解变换、极值与定积分。",
+        "maxLength": 1200
+      },
+      {
+        "id": "agent",
+        "label": "小景支持说明",
+        "defaultText": "小景围绕平移伸缩、单调性与零点追问，帮助学生把拖动结果说成数学结论。",
+        "maxLength": 800
+      },
+      {
+        "id": "arrangement",
+        "label": "课程安排",
+        "defaultText": "可复用课件 · 计入项目课时",
+        "maxLength": 240
+      }
+    ]
+  },
+  {
+    "id": "course.construct",
+    "title": "尺规作图",
+    "group": "courses",
+    "chapter": "campus",
+    "page": 3,
+    "course": "construct",
+    "fields": [
+      {
+        "id": "name",
+        "label": "课程名称",
+        "defaultText": "尺规作图",
+        "maxLength": 120
+      },
+      {
+        "id": "subtitle",
+        "label": "课程入口名称",
+        "defaultText": "尺规作图",
+        "maxLength": 120
+      },
+      {
+        "id": "headline",
+        "label": "介绍标题",
+        "defaultText": "只用尺规，完成经典作图。",
+        "maxLength": 120
+      },
+      {
+        "id": "introduction",
+        "label": "课程介绍",
+        "defaultText": "在闯关中完成垂线、角平分线与正多边形等作图，回放最少步数解法，并用叠合动画理解全等与相似。",
+        "maxLength": 1200
+      },
+      {
+        "id": "step.0.title",
+        "label": "学习环节 1",
+        "defaultText": "尺规闯关",
+        "maxLength": 120
+      },
+      {
+        "id": "step.1.title",
+        "label": "学习环节 2",
+        "defaultText": "回放解法",
+        "maxLength": 120
+      },
+      {
+        "id": "step.2.title",
+        "label": "学习环节 3",
+        "defaultText": "全等相似",
+        "maxLength": 120
+      },
+      {
+        "id": "output",
+        "label": "作品成果",
+        "defaultText": "尺规作图记录与判定说明",
+        "maxLength": 500
+      },
+      {
+        "id": "value",
+        "label": "学习价值",
+        "defaultText": "在动手作图中巩固尺规约束，理解全等判定与相似变换的几何意义。",
+        "maxLength": 1200
+      },
+      {
+        "id": "agent",
+        "label": "小景支持说明",
+        "defaultText": "小景提示作图步骤与判定条件，帮助学生比较自己的路径与标准解法。",
+        "maxLength": 800
+      },
+      {
+        "id": "arrangement",
+        "label": "课程安排",
+        "defaultText": "可复用课件 · 计入项目课时",
+        "maxLength": 240
+      }
+    ]
   }
 ]

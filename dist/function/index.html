@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>函数图像 · FuncLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Btvkzsi-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUmcnDwx.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <a class="brand-back" href="../#/course/function" id="brand-link">返回课程</a>
+          <div class="brand-title">
+            <strong>FUNCLAB</strong>
+            <span>函数图像</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="progress" id="progress" aria-hidden="true"></div>
+          <button type="button" class="icon-btn" id="btn-theme-paper" title="纸面">纸面</button>
+          <button type="button" class="icon-btn" id="btn-theme-view" title="视角">视角</button>
+          <button type="button" class="icon-btn" id="btn-fullscreen" title="全屏 (F)">全屏</button>
+        </div>
+      </header>
+
+      <nav class="nav" id="nav" aria-label="章节"></nav>
+
+      <main class="stage">
+        <canvas id="canvas"></canvas>
+        <div class="stage-overlay" id="stage-overlay">
+          <div class="stage-heading">
+            <div class="stage-index" id="stage-index">01 / 08</div>
+            <h1 id="stage-title">图像变换</h1>
+            <p class="stage-en" id="stage-en">Transformations</p>
+          </div>
+        </div>
+        <div class="stage-tools">
+          <button type="button" class="tool-btn" id="btn-prev" title="上一节 (←)">‹</button>
+          <button type="button" class="tool-btn" id="btn-next" title="下一节 (→)">›</button>
+          <button type="button" class="tool-btn" id="btn-reset-view" title="重置视角 (R)">↻</button>
+        </div>
+      </main>
+
+      <aside class="panel" id="panel">
+        <div class="panel-scroll" id="panel-body"></div>
+        <div class="panel-footer">
+          <div class="view-settings">
+            <span class="view-label">VIEW · 显示设置</span>
+            <button type="button" class="chip on" id="btn-labels">图上标注</button>
+            <button type="button" class="chip on" id="btn-guides">辅助线</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hotkeys" id="hotkeys">
+      <span>← → 切换章节</span>
+      <span>R 重置视角</span>
+      <span>T 切换风格</span>
+      <span>Space 播放 / 暂停</span>
+      <span>F 全屏</span>
+    </div>
+
+  
+    <script>
+    (function () {
+      function wire(a) {
+        if (!a || a.dataset.wired) return;
+        a.dataset.wired = '1';
+        a.addEventListener('click', function (event) {
+          try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+              event.preventDefault();
+              history.back();
+            }
+          } catch (e) {}
+        });
+      }
+      function mount() {
+        var a = document.querySelector('#brand-link, a.brand-back');
+        if (!a) return false;
+        if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.href = '../#/course/function';
+        if (!/返回课程/.test(a.textContent || '')) a.textContent = a.textContent && a.textContent.includes('←') ? '← 返回课程' : '返回课程';
+        wire(a);
+        return true;
+      }
+      if (mount()) return;
+      var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 8000);
+    })();
+    </script>
+
+</body>
+</html>

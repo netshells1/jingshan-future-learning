@@ -9,7 +9,7 @@
   },
   "mediaOverrides": 16,
   "textOverrides": 0,
-  "staticFiles": 306,
+  "staticFiles": 316,
   "excludes": [
     ".local",
     "DPAPI credentials",
@@ -22,13 +22,13 @@
   "files": [
     {
       "file": "dist/assets/index-CEFoGbBQ.js",
-      "bytes": 599566,
-      "sha256": "8bf91e69d40365c55716c488c9295b7ba09290a965c9cdbfd99e4b0ed4bdf4b9"
+      "bytes": 606668,
+      "sha256": "252438f31c3735dea9a06b516d700815d0ae3313ceaf4ff4d8792de76fd33996"
     },
     {
       "file": "dist/assets/index-CiwR2OEh.css",
-      "bytes": 122915,
-      "sha256": "2a3bc4ec8d11693c80e3bb370e67b655d8fba0115bb437d73838e35be6b972f4"
+      "bytes": 123301,
+      "sha256": "ad0ce0a024af9b6c79ea07e8c155b049fad621d8dad7e6ed47a5c130703ba0e1"
     },
     {
       "file": "dist/assets/ProductionLab-DCexnW7s.css",
@@ -1232,8 +1232,8 @@
     },
     {
       "file": "server/project-context.mjs",
-      "bytes": 30110,
-      "sha256": "43f10b7162aa3e4da1821006a8dac322369708578adb31cb2a4263ade9207d6d"
+      "bytes": 30496,
+      "sha256": "c0bba26802fb97d3fc3bdd62d687bd4408137e9328a8ef248d99c8ffe1e5a91b"
     },
     {
       "file": "server/standalone.mjs",
@@ -1252,13 +1252,13 @@
     },
     {
       "file": "shared/course-text-sections.json",
-      "bytes": 49253,
-      "sha256": "d80b0d7517e62023c7e720439422d6e60790f6a617f508d01c405b298feb17f2"
+      "bytes": 53503,
+      "sha256": "aba63854301a6f5e7f00934523ec6c4ac562be696d07d37ab287c6e04c66023d"
     },
     {
       "file": "shared/media-slots.json",
-      "bytes": 44709,
-      "sha256": "638bded28cec85fd6ffc8d0006b29785540eff1f70e6f0e5dd258553722db631"
+      "bytes": 46706,
+      "sha256": "1e4ce315eabf300c8f3531a27a58f33e3979faa9b4eb7ca3791c0a9146cd1547"
     },
     {
       "file": "shared/text-sections.json",
@@ -1809,6 +1809,66 @@
       "file": "user-data/media/acebedc89203c2c8c67508404f959ca0.jpg",
       "bytes": 177782,
       "sha256": "0e2f111657c1ffa81db8c3fa1b9cde2e9dd554aed5d06fe6d5236698486ec980"
+    },
+    {
+      "file": "dist/function/index.html",
+      "bytes": 4152,
+      "sha256": "d2a12dc9ab0eb5fffad43cc8728a24627f0755e3b8c3de378617b0467e7ba2f4"
+    },
+    {
+      "file": "dist/function/assets/index-Btvkzsi-.js",
+      "bytes": 58288,
+      "sha256": "60d614add7a295519eeb11cb63d1d6bd626d9b20227005430469cc60a1ff8cd7"
+    },
+    {
+      "file": "dist/function/assets/index-BUmcnDwx.css",
+      "bytes": 12554,
+      "sha256": "d317538d24d97c8342cbf738a56684a523c1af9c4532d07f9d7669acc7e8d8a1"
+    },
+    {
+      "file": "dist/construct/index.html",
+      "bytes": 2189,
+      "sha256": "0dd24f5dee0a707597f9de41a52498927f85554eac98befaa980af0e0545d2fe"
+    },
+    {
+      "file": "dist/construct/icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "file": "dist/construct/favicon.svg",
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "file": "dist/construct/assets/index-CWtK-FrG.css",
+      "bytes": 8920,
+      "sha256": "fdb093e16a5b0fb1a571e4d5e0e8c59285f874a203c77c3577bff0cc32297578"
+    },
+    {
+      "file": "dist/construct/assets/index-y3E1Vv4c.js",
+      "bytes": 45009,
+      "sha256": "2ab05546148b681c1f38556f9a71cb6d3f0b8f82d89fcd88308a7bd3e49afe49"
+    },
+    {
+      "file": "dist/media/manuscript-reference/function-reference.png",
+      "bytes": 145929,
+      "sha256": "4909e6b745c89f4aa7cd54ba8c16773d6b5ce174407451c436a8bfbc737e720c"
+    },
+    {
+      "file": "dist/media/manuscript-reference/construct-reference.png",
+      "bytes": 139610,
+      "sha256": "a2e710f31c444048c384eb916fe8c28a032adb7cf1a0ad7476e40acaa1547d2f"
+    },
+    {
+      "file": "licenses/media/function.md",
+      "bytes": 256,
+      "sha256": "b1bd2fea021fa78537b1d4fc7f74eaea84af5220c2ad79d10e17745a253792e3"
+    },
+    {
+      "file": "licenses/media/construct.md",
+      "bytes": 218,
+      "sha256": "4de6561b2c93da125dd88d490803f24d70bee17be5c6108e12353b28d92d878b"
     }
   ]
 }

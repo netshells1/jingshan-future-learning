@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>尺规作图 · ConstructLab</title>
+    <meta
+      name="description"
+      content="尺规作图闯关：只用圆规和直尺完成 12 个经典作图，交点自动生成，按步数评星，可回放最少步数解法；全等判定与位似相似演示。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-y3E1Vv4c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWtK-FrG.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  
+    <script>
+    (function () {
+      function wire(a) {
+        if (!a || a.dataset.wired) return;
+        a.dataset.wired = '1';
+        a.addEventListener('click', function (event) {
+          try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+              event.preventDefault();
+              history.back();
+            }
+          } catch (e) {}
+        });
+      }
+      function mount() {
+        var a = document.querySelector('#brand-back, a.back');
+        if (!a) return false;
+        if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.href = '../#/course/construct';
+        if (!/返回课程/.test(a.textContent || '')) a.textContent = a.textContent && a.textContent.includes('←') ? '← 返回课程' : '返回课程';
+        wire(a);
+        return true;
+      }
+      if (mount()) return;
+      var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 8000);
+    })();
+    </script>
+
+</body>
+</html>
