@@ -19,35 +19,5 @@
   </head>
   <body>
     <div id="app"></div>
-  
-    <script>
-    (function () {
-      function wire(a) {
-        if (!a || a.dataset.wired) return;
-        a.dataset.wired = '1';
-        a.addEventListener('click', function (event) {
-          try {
-            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
-              event.preventDefault();
-              history.back();
-            }
-          } catch (e) {}
-        });
-      }
-      function mount() {
-        var a = document.querySelector('#brand-back, a.back');
-        if (!a) return false;
-        if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.href = '../#/course/construct';
-        if (!/返回课程/.test(a.textContent || '')) a.textContent = a.textContent && a.textContent.includes('←') ? '← 返回课程' : '返回课程';
-        wire(a);
-        return true;
-      }
-      if (mount()) return;
-      var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
-      obs.observe(document.documentElement, { childList: true, subtree: true });
-      setTimeout(function () { obs.disconnect(); }, 8000);
-    })();
-    </script>
-
 </body>
 </html>
